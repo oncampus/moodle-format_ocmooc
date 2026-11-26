@@ -1434,3 +1434,14 @@
         outline: 2px solid #0f6cbf;
         outline-offset: -2px;
     }
+
+    .format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item {
+    background-color: var(--bs-primary);
+    color: #fff;
+    border-radius: 0.5rem;
+    }
+
+    .format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item,
+    .format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item * {
+        color: #fff !important;
+    }

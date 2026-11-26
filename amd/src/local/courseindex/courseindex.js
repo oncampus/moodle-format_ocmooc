@@ -104,8 +104,17 @@ export default class Component extends BaseCourseindex {
      */
     _openCurrentLection() {
         const params = new URLSearchParams(window.location.search);
-        const chapter = params.get('chapter');
-        const lection = params.get('lection');
+        let chapter = params.get('chapter');
+        let lection = params.get('lection');
+        if (!chapter || !lection) {
+            // Without URL parameters, use the lection that the lection bar marks as active.
+            const active = document.querySelector('.ocmooc-nav-item.active a.ocmooc-nav-link');
+            if (active) {
+                const fallback = new URL(active.href, window.location.origin).searchParams;
+                chapter = fallback.get('chapter');
+                lection = fallback.get('lection');
+            }
+        }
         if (!chapter || !lection) {
             return;
         }
@@ -147,7 +156,13 @@ export default class Component extends BaseCourseindex {
             content = content.parentElement?.closest('.courseindex-item-content');
         }
 
-        // Mark the lection as the current page.
+        // Mark the lection and its chapter as the current page.
+        this.element.querySelectorAll('.lection-active, .chapter-active').forEach((element) => {
+            element.classList.remove('lection-active', 'chapter-active');
+        });
+        lectionElement.classList.add('lection-active');
+        chapterElement?.classList.add('chapter-active');
+
         const item = lectionElement.querySelector('[data-for="section_item"]');
         item?.classList.add('pageitem');
         link.setAttribute('aria-current', 'page');
