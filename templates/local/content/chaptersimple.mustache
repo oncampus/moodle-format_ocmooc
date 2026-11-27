@@ -1,3 +1,55 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_courseformat/local/content/chaptersimple
+    Displays a single chapter item in a simple format.
+
+    Example context (json):
+    {
+        "name": "Chapter 1",
+        "num": 1,
+        "id": 1,
+        "sectionreturnid": 1,
+        "singleheader": false,
+        "header": true,
+        "restrictionlock": false,
+        "collapsemenu": true,
+        "controlmenu": true,
+        "headinglevel": 3,
+        "iscoursedisplaymultipage": true,
+        "sitehome": false,
+        "testingonly-make-mustache-lint-happy": true,
+        "sections": [
+            {
+                "name": "Section 1",
+                "num": 2,
+                "id": 2,
+                "sectionreturnid": 1,
+                "singleheader": false,
+                "header": true,
+                "restrictionlock": false,
+                "collapsemenu": false,
+                "controlmenu": false,
+                "testingonly-make-mustache-lint-happy": true,
+                "sections": []
+            }
+        ]
+    }
+}}
 {{$ format_ocmooc/local/content/section}}
     {{> format_ocmooc/local/content/section}}
 {{/ format_ocmooc/local/content/section}}

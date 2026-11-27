@@ -63,7 +63,7 @@
         "iscurrent": true,
         "currentlink": "<span class=\"accesshide\">This topic</span>",
         "availability": {
-            "info": "<span class=\"badge badge-info\">Hidden from students</span>",
+            "info": "<span class=\"badge text-bg-info\">Hidden from students</span>",
             "hasavailability": true
         },
         "summary": {
@@ -83,6 +83,11 @@
         "highlightedlabel" : "Highlighted"
     }
 }}
+<div class="course-section-header d-flex"
+    data-for="section_title"
+    data-id="{{id}}"
+    data-number="{{num}}"
+>
 {{#singleheader}}
 {{$ core_courseformat/local/content/section/header }}
     {{> core_courseformat/local/content/section/header }}
@@ -95,7 +100,7 @@
 {{/header}}
 
 {{#restrictionlock}}
-    <div class="align-self-center ml-2">
+    <div class="align-self-center ms-2">
         {{#pix}}t/unlock, core{{/pix}}
     </div>
 {{/restrictionlock}}
@@ -106,7 +111,7 @@
 </div>
 
 {{#collapsemenu}}
-    <div class="flex-fill d-flex justify-content-end mr-2 align-self-start mt-2">
+    <div class="flex-fill d-flex justify-content-end me-2 align-self-start mt-2">
         <a
                 id="collapsesections"
                 class="section-collapsemenu"
@@ -153,3 +158,4 @@
 {{/cmlist}}
 
 {{{cmcontrols}}}
+</div>

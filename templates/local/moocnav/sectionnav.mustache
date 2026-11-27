@@ -1,6 +1,43 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_courseformat/local/moocnav/sectionnav
+    Displays a single activity in the forum list.
+
+    Example context (json):
+    {
+        "chaptersections": [
+            {
+                "id": 1,
+                "rawtitle": "Chapter 1",
+                "shorttitle": "Chapter 1",
+                "sectionnum": 1,
+                "url": "https://moodle.org/mod/forum/view.php?id=1",
+                "selected": true,
+                "hidden": false,
+                "hasnoprogress": false,
+                "progress": 50
+            }
+        ]
+    }
+}}
 <div id="oc-section-navigation" class="d-flex justify-content-center my-4">
     <div class="navigation">
-        <ul id="" class="ocmooc-navigation">
+        <ul class="ocmooc-navigation">
                 <li class="ocmooc-nav-item-prev" style="visibility: hidden;">
                     <button type="button" aria-label="{{#str}}previous, moodle{{/str}}">
                         <i class="icon fa fa-chevron-left fa-fw text-dark" aria-hidden="true"></i>
@@ -29,8 +66,8 @@
                             </div>
                             {{^hasnoprogress}}
                                 <!-- progress for current progress of lection -->
-                                <div class="oc-progress-div w-100 mx-1" style="float: bottom; position: relative;">
-                                    <div class="w-100 m-0 p-0 float-left position-absolute" style="height: 15px; background: gray;">
+                                <div class="oc-progress-div w-100 mx-1" style="position: relative;">
+                                    <div class="w-100 m-0 p-0 float-start position-absolute" style="height: 15px; background: gray;">
                                         <div style="width: {{progress}}%; height: 15px; background: #7fce24; text-align: center; float: left;" id="oc-progress-{{id}}">
                                             <div class="position-absolute w-100 p-0" style=" font-size: 12px; line-height: 14px;color: #222; text-align: center;" id="oc-progress-text-{{id}}">
                                                 {{progress}}%

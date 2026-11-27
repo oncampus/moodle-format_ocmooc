@@ -95,7 +95,7 @@ define(['jquery', 'core/ajax'], function($, ajax) {
      */
     ILD.analyzeHandlers.coursePresentation = function(params) {
         if (!params || !params.presentation || !params.presentation.slides) {
-            return; // Seems to be a problem with Course Presentation
+            return {isScored: false, subContentIds: []}; // Seems to be a problem with Course Presentation
         }
 
         const results = [];
@@ -239,7 +239,7 @@ define(['jquery', 'core/ajax'], function($, ajax) {
      */
     ILD.analyzeHandlers.interactiveVideo = function(params) {
         if (!params || !params.interactiveVideo) {
-            return; // Seems to be a problem with Interactive Video
+            return {isScored: false, subContentIds: []};
         }
         const results = [];
         let subContentIds = [];
@@ -282,7 +282,7 @@ define(['jquery', 'core/ajax'], function($, ajax) {
             params.interactiveVideo.summary.task &&
             params.interactiveVideo.summary.task.params) {
             const childResult =
-                ILD.sanitizeAnalyzeHandlerResult(ILD.analyzeHandlers['summary'](params.interactiveVideo.summary.task.params));
+                ILD.sanitizeAnalyzeHandlerResult(ILD.analyzeHandlers.summary(params.interactiveVideo.summary.task.params));
 
             // Get subContentIds from extra summary task
             childResult.subContentIds.forEach(function(id) {
@@ -522,7 +522,6 @@ define(['jquery', 'core/ajax'], function($, ajax) {
      *
      * @param {H5P.XAPIEvent} event
      */
-    // eslint-disable-next-line complexity
     ILD.xAPIAnsweredListener = function(event) {
         var contentId = event.getVerifiedStatementValue([
             'object',
@@ -552,12 +551,10 @@ define(['jquery', 'core/ajax'], function($, ajax) {
                 if (typeof ILD.interactions[contentId] === 'undefined') {
                     ILD.interactions[contentId] = 1;
                 }
-                //Set Result on Activities with Subcontet like a Interactive Video
+                // Set result on activities with subcontent like an Interactive Video.
                 ILD.setResultWithSubcontent(contentId, subContentId, score, maxScore, ILD.interactions[contentId]);
             } else if (typeof subContentId === 'undefined' && ILD.subIds.length === 0) {
-                // eslint-disable-next-line block-scoped-var
                 let percentage = (score / maxScore) * 100;
-
                 ILD.setResult(contentId, percentage, 100);
             }
         }
@@ -641,23 +638,13 @@ define(['jquery', 'core/ajax'], function($, ajax) {
                 totalinteractions: totalInteractions
             }}
         ]);
-        /*console.log("******MOOC-DEBUG: ILD.setResultWithSubcontent*****");
-        console.log("Content ID:", contentid);
-        console.log("Subcontent ID:", subcontentid);
-        console.log("Score:", score);
-        console.log("Max Score:", maxScore);
-        console.log("Total Interactions:", totalInteractions);*/
-
 
         promises[0].done(function(data) {
             let divId = String('oc-progress-' + data.sectionId);
             let textDivId = String('oc-progress-text-' + data.sectionId);
             let percentage = Math.round(data.percentage);
             percentage = String(percentage + '%');
-            /*console.log("data.sectionId: " + data.sectionId);
-            console.log("Math.round(data.percentage): " + data.percentage);
-            console.log("data.debug: " + data.debug);
-            console.log("*******************");*/
+
             window.parent.postMessage({
                 progressDiv: divId,
                 textDiv: textDivId,
@@ -676,8 +663,9 @@ define(['jquery', 'core/ajax'], function($, ajax) {
      * @param {object} content
      */
     ILD.getVideoInteractions = function(contentId, content) {
-        var interactions = content.interactiveVideo.assets.interactions;
-        var summaries = content.interactiveVideo.summary.task.params.summaries;
+        var interactions = ((content.interactiveVideo || {}).assets || {}).interactions;
+        var summaries = (((content.interactiveVideo || {}).summary || {}).task || {}).params;
+        summaries = summaries ? summaries.summaries : undefined;
         var notAllowedInteractions = [
             'H5P.Text',
             'H5P.Table',

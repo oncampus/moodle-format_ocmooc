@@ -149,7 +149,7 @@ class map {
 
         $locationinfos = $this->batch_get_location_info($citybatch);
 
-        foreach ($locationinfos['valid'] as $locationinfo) {
+        foreach ($locationinfos['valid'] ?? [] as $locationinfo) {
             // Skip invalid or empty location data.
             if (!$locationinfo) {
                 continue;
@@ -248,13 +248,13 @@ class map {
                        loc.latitude,
                        loc.longitude,
                        COUNT(DISTINCT u.id) AS participant_count
-                FROM mdl_user u
-                JOIN mdl_user_enrolments ue ON ue.userid = u.id
-                JOIN mdl_enrol e ON e.id = ue.enrolid
-                LEFT JOIN mdl_format_ocmooc_mappings mapping
+                FROM {user} u
+                JOIN {user_enrolments} ue ON ue.userid = u.id
+                JOIN {enrol} e ON e.id = ue.enrolid
+                LEFT JOIN {format_ocmooc_mappings} mapping
                        ON mapping.city = u.city
                        AND (mapping.country = u.country OR u.country = '')
-                LEFT JOIN mdl_format_ocmooc_locations loc
+                LEFT JOIN {format_ocmooc_locations} loc
                        ON mapping.location_id = loc.id
                 WHERE e.courseid = :courseid
                   AND u.city <> ''

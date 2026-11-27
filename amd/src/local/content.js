@@ -27,11 +27,11 @@ import {debounce} from 'core/utils';
 import {getCurrentCourseEditor} from 'core_courseformat/courseeditor';
 import DefaultMutations from 'format_ocmooc/local/courseeditor/mutations';
 import inplaceeditable from 'core/inplace_editable';
-//import Section from 'core_courseformat/local/content/section';
+// Import Section from 'core_courseformat/local/content/section';
 import Section from 'format_ocmooc/local/content/section';
 import Chapter from 'format_ocmooc/local/content/chapter';
 import Lection from 'format_ocmooc/local/content/lection';
-//import CmItem from 'format_ocmooc/local/content/section/cmitem';
+// Import CmItem from 'format_ocmooc/local/content/section/cmitem';
 import CmItem from 'core_courseformat/local/content/section/cmitem';
 // Course actions is needed for actions that are not migrated to components.
 import courseActions from 'core_course/actions';

@@ -18,7 +18,7 @@
  * Manager class for course sections.
  *
  * @package    format_ocmooc
- * @copyright  2023 Your Name <your.email@example.com>
+ * @copyright  2023 oncampus GmbH <support@oncampus.de>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -26,6 +26,7 @@ namespace format_ocmooc;
 
 use context_course;
 use course_modinfo;
+use core_courseformat\formatactions;
 use section_info;
 
 /**
@@ -101,7 +102,7 @@ class sections {
 
     /**
      * adds a new lection to the end of the chapter and returns its chapter and lection index.
-     * @param $chaptersectionumber int the section number of the chapter to add the lection to
+     * @param int $chaptersectionumber the section number of the chapter to add the lection to
      * @return array the index of chapter and the index of the lection
      */
     public function add_lection($chaptersectionumber): array {
@@ -116,8 +117,8 @@ class sections {
     /**
      * Handles a delete request for a section. A safety question will be displayed which the user has to confirm to
      * start the deletion process.
-     * @param $id int the id of the section to delete
-     * @param $cancelurl
+     * @param int $sectionnum the number of the section to delete
+     * @param \moodle_url|string $cancelurl the URL to return to
      * @return void
      * @throws \coding_exception
      * @throws \dml_exception
@@ -201,7 +202,7 @@ class sections {
         }
 
         foreach ($modulestodelete as $cmid) {
-            course_delete_module($cmid, true);
+            formatactions::cm($course)->delete($cmid, true);
         }
 
         foreach ($sectionstodelete as $sid) {
@@ -463,21 +464,21 @@ class sections {
 
     /**
      * moves a chapter to given position
-     * @param $chaptersectionumber int the section number of the chapter to move
-     * @param $position            int
+     * @param int $chaptersectionumber the section number of the chapter to move
+     * @param int $position
      * @return void
      */
     public function move_chapter($chaptersectionumber, $position) {
     }
 
     /**
-     * @param $chapterid int the id of the chapter
+     * @param int $chapterid the id of the chapter
      * @return int the index of the chapter
      * @deprecated use get_chapter_no_from_number() instead
      *                   Calculates the index of the given chapter
      */
     public function get_chapter_no_from_id($chapterid) {
-        $modinfo = $this->format->get_modinfo();
+        $modinfo = get_fast_modinfo($this->courseid);
         $chapter = 1;
         foreach ($modinfo->get_section_info_all() as $sectionnum => $section) {
             if ($sectionnum == 0) {
@@ -498,7 +499,7 @@ class sections {
 
     /**
      * Calculates the index of the given chapter
-     * @param $chaptersectionumber int the section number of the chapter
+     * @param int $chaptersectionumber the section number of the chapter
      * @return int the index of the chapter
      */
     public function get_chapter_no_from_number($chaptersectionumber) {
@@ -510,7 +511,7 @@ class sections {
             return 0;
         }
 
-        $modinfo = $this->format->get_modinfo();
+        $modinfo = get_fast_modinfo($this->courseid);
         $chapter = 1;
         foreach ($modinfo->get_section_info_all() as $sectionnum => $section) {
             if ($sectionnum == 0) {
@@ -536,7 +537,7 @@ class sections {
      * @return section_info|null The section info of the previous chapter or null if not found
      */
     public function get_chapter_before(int $chapter): ?\section_info {
-        $modinfo = $this->format->get_modinfo();
+        $modinfo = get_fast_modinfo($this->courseid);
         $lastparent = null;
         foreach ($modinfo->get_section_info_all() as $section) {
             if ($section->section == 0) {
@@ -555,14 +556,14 @@ class sections {
     }
 
     /**
-     * @param $chapterid int the id of the chapter
-     * @param $lectionid int the id of the lection
+     * @param int $chapterid the id of the chapter
+     * @param int $lectionid the id of the lection
      * @return int the index of the lection in the chapter
      * @deprecated use get_lection_no_from_number() instead
      *                   calculates the index of the given lection in the given chapter
      */
     public function get_lection_no_from_id($chapterid, $lectionid) {
-        $modinfo = $this->format->get_modinfo();
+        $modinfo = get_fast_modinfo($this->courseid);
         $lection = 1;
         foreach ($modinfo->get_section_info_all() as $sectionnum => $section) {
             if ($sectionnum == 0) {
@@ -583,8 +584,8 @@ class sections {
 
     /**
      * calculates the index of the given lection in the given chapter
-     * @param $chaptersectionumber  int the section number of the chapter
-     * @param $lectionsectionnumber int the section number of the lection
+     * @param int $chaptersectionumber the section number of the chapter
+     * @param int $lectionsectionnumber the section number of the lection
      * @return int the index of the lection in the chapter
      */
     public function get_lection_no_from_number($chaptersectionumber, $lectionsectionnumber) {
@@ -595,7 +596,7 @@ class sections {
             return 0;
         }
 
-        $modinfo = $this->format->get_modinfo();
+        $modinfo = get_fast_modinfo($this->courseid);
         $lection = 1;
         foreach ($modinfo->get_section_info_all() as $sectionnum => $section) {
             if ($sectionnum == 0) {
@@ -606,7 +607,7 @@ class sections {
                 return $lection;
             }
 
-            if ($section->parent === $chaptersectionumber) {
+            if ((int) $section->parent === (int) $chaptersectionumber) {
                 $lection++;
             }
         }
@@ -620,7 +621,7 @@ class sections {
      * @return array An array of sections with subsections
      */
     public function get_sections() {
-        $modinfo  = $this->format->get_modinfo();
+        $modinfo  = get_fast_modinfo($this->courseid);
         $chapters = [];
         foreach ($modinfo->get_section_info_all() as $sectionnum => $section) {
             if ($section->parent === 0 || $sectionnum == 0) {

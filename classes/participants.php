@@ -36,7 +36,7 @@ use stdClass;
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/enrol/locallib.php');
-
+require_once($CFG->libdir . '/badgeslib.php');
 require_once($CFG->libdir . '/tablelib.php');
 require_once($CFG->dirroot . '/blocks/online_users/lib.php');
 

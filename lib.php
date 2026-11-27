@@ -196,6 +196,9 @@ class format_ocmooc extends base {
      * sections, and course modules (activities/resources) in the course editor.
      *
      * It overrides the default core courseformat classes with custom classes from this format.
+     *
+     * @param \renderer_base $output
+     * @return array
      */
     public function course_output_classes(\renderer_base $output): array {
         return [
@@ -258,7 +261,7 @@ class format_ocmooc extends base {
     /**
      * Whether this format allows to delete sections.
      *
-     * Do not call this function directly, instead use {@link course_can_delete_section()}
+     * Do not call this function directly, instead use {@see course_can_delete_section()}
      *
      * @param int|stdClass|section_info $section
      * @return bool
@@ -433,7 +436,7 @@ class format_ocmooc extends base {
             $url->param('lection', $lectionno);
         }
 
-        if ($USER->editing) {
+        if (!empty($USER->editing)) {
             $url->set_anchor('section-' . $sectionno);
         }
 

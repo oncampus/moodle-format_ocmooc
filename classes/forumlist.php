@@ -101,6 +101,8 @@ class forumlist extends base {
 
     /**
      * Handle the data
+     *
+     * @param \stdClass $data
      */
     protected function handle_data($data) {
     }

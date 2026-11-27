@@ -47,7 +47,8 @@ class badges extends base {
      * Renders the custom view for badges
      */
     protected function render_view_custom() {
-        global $DB, $OUTPUT, $USER;
+        global $CFG, $OUTPUT, $USER;
+        require_once($CFG->libdir . '/badgeslib.php');
 
         $data = [];
         $data['profileurl'] = new \moodle_url('/user/profile.php', ['id' => $USER->id]);

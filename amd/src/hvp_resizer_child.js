@@ -12,7 +12,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
-define(['jquery', 'format_ocmooc/hvp_resizer_child'], function ($) {
+define(['jquery', 'format_ocmooc/hvp_resizer_child'], function($) {
     /**
      * Sends a post message to the parent window
      * @param {*} contentHeight Set the H5P-Element Height
@@ -28,12 +28,12 @@ define(['jquery', 'format_ocmooc/hvp_resizer_child'], function ($) {
     }
 
     return {
-        handleFrame: function () {
+        handleFrame: function() {
             const iframe = document.querySelector('.h5p-iframe');
 
             if (iframe) {
                 let lastHeight = 0;
-                const report = function () {
+                const report = function() {
                     const height = iframe.clientHeight;
                     if (height && Math.abs(height - lastHeight) > 1) {
                         lastHeight = height;
@@ -42,14 +42,14 @@ define(['jquery', 'format_ocmooc/hvp_resizer_child'], function ($) {
                 };
 
                 if (window.ResizeObserver) {
-                    const observer = new ResizeObserver(function () {
+                    const observer = new ResizeObserver(function() {
                         report();
                     });
                     observer.observe(iframe);
                 } else {
                     setInterval(report, 500);
                 }
-                window.addEventListener('message', function (event) {
+                window.addEventListener('message', function(event) {
                     const data = event.data || {};
                     if (data.action === 'ocmooc:requestHeight') {
                         lastHeight = 0; // Force resend, the parent missed the first report.
@@ -66,13 +66,13 @@ define(['jquery', 'format_ocmooc/hvp_resizer_child'], function ($) {
                 if (h5pContent && h5pContent.parentElement) {
                     const parent = h5pContent.parentElement;
                     if (window.ResizeObserver) {
-                        const observer = new ResizeObserver(function () {
+                        const observer = new ResizeObserver(function() {
                             sendPostMessage(parent.offsetHeight);
                         });
                         observer.observe(h5pContent);
                     }
                     sendPostMessage(parent.offsetHeight);
-                    window.addEventListener('message', function (event) {
+                    window.addEventListener('message', function(event) {
                         if ((event.data || {}).action === 'ocmooc:requestHeight') {
                             sendPostMessage(parent.offsetHeight);
                         }

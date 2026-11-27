@@ -157,24 +157,23 @@ export default class extends BaseComponent {
         buildParents(data.sections, '');
         data.lastchildid = data.sections.length ? data.sections[data.sections.length - 1].id : 0;
 
-        ModalFactory.create({
-            type: ModalFactory.types.CANCEL,
-            title: getString('movecoursesection', 'core'),
-            large: true,
-            buttons: {cancel: getString('closebuttontitle', 'core')},
-            removeOnClose: true,
-        })
-            .then(modal => {
-                Templates.render('format_ocmooc/local/content/movesection', data).then((body) => {
-                    modal.setBody(body);
-                    this._setupMoveSection(modal, modal.getBody()[0], sectionId, data);
-                    return null;
-                })
-                    .fail(() => null);
+        Promise.all([
+            ModalFactory.create({
+                type: ModalFactory.types.CANCEL,
+                title: getString('movecoursesection', 'core'),
+                large: true,
+                buttons: {cancel: getString('closebuttontitle', 'core')},
+                removeOnClose: true,
+            }),
+            Templates.render('format_ocmooc/local/content/movesection', data),
+        ])
+            .then(([modal, body]) => {
+                modal.setBody(body);
+                this._setupMoveSection(modal, modal.getBody()[0], sectionId, data);
                 modal.show();
                 return modal;
             })
-            .fail(() => null);
+            .catch(Notification.exception);
     }
 
     /**
@@ -200,24 +199,23 @@ export default class extends BaseComponent {
         data.cmid = cmInfo.id;
         data.cmname = cmInfo.name;
 
-        ModalFactory.create({
-            type: ModalFactory.types.CANCEL,
-            title: getString('movecoursemodule', 'core'),
-            large: true,
-            buttons: {cancel: getString('closebuttontitle', 'core')},
-            removeOnClose: true,
-        })
-            .then(modal => {
-                Templates.render('format_ocmooc/local/content/movecm', data).then((body) => {
-                    modal.setBody(body);
-                    this._setupMoveCm(modal, modal.getBody()[0], cmId, data);
-                    return null;
-                })
-                    .fail(() => null);
+        Promise.all([
+            ModalFactory.create({
+                type: ModalFactory.types.CANCEL,
+                title: getString('movecoursemodule', 'core'),
+                large: true,
+                buttons: {cancel: getString('closebuttontitle', 'core')},
+                removeOnClose: true,
+            }),
+            Templates.render('format_ocmooc/local/content/movecm', data),
+        ])
+            .then(([modal, body]) => {
+                modal.setBody(body);
+                this._setupMoveCm(modal, modal.getBody()[0], cmId, data);
                 modal.show();
                 return modal;
             })
-            .fail(() => null);
+            .catch(Notification.exception);
     }
 
     /**

@@ -50,7 +50,9 @@ class socialform extends \moodleform {
                 'other' => get_string('other', 'format_ocmooc'),
         ];
         $mform->addElement('select', 'type', get_string('type', 'format_ocmooc'), $options);
-
+        $mform->addRule('title', null, 'required', null, 'client');
+        $mform->addRule('title', get_string('maximumchars', '', 32), 'maxlength', 32, 'client');
+        $mform->addRule('url', null, 'required', null, 'client');
         $this->add_action_buttons();
     }
 }

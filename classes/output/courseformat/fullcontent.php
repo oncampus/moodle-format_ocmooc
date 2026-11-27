@@ -46,7 +46,6 @@ class fullcontent extends content_base {
         $isediting = $PAGE->user_is_editing();
 
         $data = parent::export_for_template($output);
-        $data->editoradvice = [];
 
         $courseformatoptions = $this->format->get_format_options();
         $data->editing = $isediting;
@@ -111,20 +110,6 @@ class fullcontent extends content_base {
                 ];
             }
 
-            if (
-                get_config('format_ocmooc', 'allowsubocmoocview')
-                    && isset($courseformatoptions['courseusesubocmooc']) && $courseformatoptions['courseusesubocmooc']
-            ) {
-                // MDL TODO for now (Beta version) we warn editor about sub ocmooc only appearing in non-edit view.
-                $messgage = get_string('editoradvicesubocmooc', 'format_ocmooc');
-                if (has_capability('moodle/site:config', \context_system::instance())) {
-                    $messgage .= ' (' . get_string('version', 'format_ocmooc', self::get_ocmooc_plugin_release()) . ')';
-                }
-                $data->editoradvice[] = [
-                        'text' => $messgage,
-                        'icon' => 'info-circle', 'class' => 'secondary',
-                ];
-            }
             // If completion tracking is on but nothing to track at activity level, display help to teacher.
             $hasnotrackableactivities = $DB->record_exists('course_modules', ['course' => $course->id, 'visible' => 1])
                     && !$DB->record_exists_sql(
@@ -138,12 +123,8 @@ class fullcontent extends content_base {
                 );
                 $helplink = \html_writer::link(
                     get_docs_url('Activity_completion_settings#Changing_activity_completion_settings_in_bulk'),
-                    $output->pix_icon('help', '', 'core')
+                    $output->pix_icon('help', get_string('help'), 'core')
                 );
-                $data->editoradvice[] = [
-                        'text' => get_string('completionwarning', 'format_ocmooc') . ' ' . $bulklink . ' ' . $helplink,
-                        'icon' => 'exclamation-triangle', 'class' => 'warning',
-                ];
             }
         }
 

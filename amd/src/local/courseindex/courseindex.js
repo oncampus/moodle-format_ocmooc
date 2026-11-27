@@ -16,6 +16,7 @@
 import {getCurrentCourseEditor} from 'core_courseformat/courseeditor';
 import BaseCourseindex from 'core_courseformat/local/courseindex/courseindex';
 import Exporter from "format_ocmooc/local/courseeditor/exporter";
+import Notification from 'core/notification';
 
 /**
  * Course index main component.
@@ -92,7 +93,9 @@ export default class Component extends BaseCourseindex {
                     const newelement = component.getElement();
                     this.sections[id] = newelement;
                     fakeelement.replaceWith(newelement);
-                });
+                    return newelement;
+                })
+                .catch(Notification.exception);
         }
         this._openCurrentLection();
     }
@@ -321,7 +324,6 @@ export default class Component extends BaseCourseindex {
         const data = exporter.section(state, element);
 
         // Create the new content.
-        //const newcomponent = await this.renderComponent(sectionItem, 'format_ocmooc/local/courseindex/section', data);
         const newcomponent = await this.renderComponent(sectionItem, 'core_courseformat/local/content/section', data);
         // Replace the fake node with the real content.
         const newelement = newcomponent.getElement();

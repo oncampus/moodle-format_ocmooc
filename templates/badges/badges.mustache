@@ -1,3 +1,48 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_courseformat/badges/badges
+    Displays the badges overview page.
+
+    Example context (json):
+    {
+        "profileurl": "https://moodle.org/user/profile.php?id=1",
+        "mybackpack": "https://moodle.org/badges/backpack.php",
+        "allbadges": [
+            {
+                "name": "Badge 1",
+                "imageurl": "https://moodle.org/badges/badge1.png",
+                "description": "Description of Badge 1"
+            },
+            {
+                "name": "Badge 2",
+                "imageurl": "https://moodle.org/badges/badge2.png",
+                "description": "Description of Badge 2"
+            }
+        ],
+        "badges": [
+            {
+                "name": "My Badge 1",
+                "imageurl": "https://moodle.org/badges/mybadge1.png",
+                "description": "Description of My Badge 1"
+            }
+        ]
+    }
+}}
 <div class="ocmooc-badges">
     <div class="bage-intro mb-5">
         <h2>{{#str}}badges, format_ocmooc{{/str}}</h2>

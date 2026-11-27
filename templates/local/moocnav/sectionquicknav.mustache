@@ -1,12 +1,42 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_courseformat/local/moocnav/sectionquicknav
+    Displays the quick navigation for sections in the course format.
+
+    Example context (json):
+    {
+        "quicknav": true,
+        "footerfirst": false,
+        "lastfooter": false,
+        "prevsection": "https://moodle.org/course/format/ocmooc/view.php?id=1&section=1",
+        "nextsection": "https://moodle.org/course/format/ocmooc/view.php?id=1&section=3"
+    }
+
+}}
 {{#quicknav}}
     <hr>
     <div id="oc-footer-moocnav" class="oc-div-footerlinks-outer card-text content">
         <div class="oc-div-footerlinks ">
             <div class="d-flex justify-content-center">  
-                <a id="oc-div-prevlection" class="btn btn-secondary p-2 pr-3 
+                <a id="oc-div-prevlection" class="btn btn-secondary p-2 pe-3 
                 oc-div-prev {{#footerfirst}}inactive{{/footerfirst}}"
                 href="{{^footerfirst}}{{prevsection}}{{/footerfirst}}">
-                    <i class="icon fa fa-chevron-left fa-fw text-dark mr-2 ml-0" aria-hidden="true"></i>
+                    <i class="icon fa fa-chevron-left fa-fw text-dark me-2 ms-0" aria-hidden="true"></i>
                     {{#str}} footernav:prev, format_ocmooc {{/str}}
                 </a>
                 
@@ -14,11 +44,11 @@
                     {{#str}} footernav:top, format_ocmooc {{/str}}
                 </a>
 
-                <a id="oc-div-nextlection" class="btn btn-secondary p-2 pl-3
+                <a id="oc-div-nextlection" class="btn btn-secondary p-2 ps-3
                 oc-div-next {{#lastfooter}}inactive{{/lastfooter}}"
                 href="{{^lastfooter}}{{nextsection}}{{/lastfooter}}">
                     {{#str}} footernav:next, format_ocmooc {{/str}}
-                    <i class="icon fa fa-chevron-right fa-fw text-dark mr-0 ml-2" aria-hidden="true"></i>
+                    <i class="icon fa fa-chevron-right fa-fw text-dark me-0 ms-2" aria-hidden="true"></i>
                 </a>
             </div>
         </div>

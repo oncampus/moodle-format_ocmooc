@@ -294,11 +294,11 @@ class stateactions extends \core_courseformat\stateactions {
     /**
      * Delete course sections.
      *
-     * @param \format_ocmooc\courseformat\stateupdates $updates the affected course elements track
+     * @param stateupdates $updates the affected course elements track
      * @param stdClass $course the course object
      * @param int[] $ids section ids
-     * @param int $targetsectionid not used
-     * @param int $targetcmid not used
+     * @param int|null $targetsectionid not used
+     * @param int|null $targetcmid not used
      */
     public function section_delete(
         stateupdates $updates,

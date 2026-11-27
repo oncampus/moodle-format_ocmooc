@@ -1,607 +1,643 @@
-    /* Layout Site */
-    #oc-chapters-navigation.wrap {
-        max-width: calc(100% - 1rem);
-    }
+/* stylelint-disable declaration-no-important */
+/* Layout Site */
+#oc-chapters-navigation.wrap {
+    max-width: calc(100% - 1rem);
+}
 
-    #page-course-view-ocmooc #page.drawers .main-inner {
-        padding: 1.5rem 0;
-    }
+#page-course-view-ocmooc #page.drawers .main-inner {
+    padding: 1.5rem 0;
+}
 
-    #moocnav .secondary-navigation .navigation {
-        margin: 0;
-        padding: 0;
-    }
+#moocnav .secondary-navigation .navigation {
+    margin: 0;
+    padding: 0;
+}
 
-    #page-course-view-ocmooc #page.drawers div[role="main"] {
-        padding: 0;
-    }
+#page-course-view-ocmooc #page.drawers div[role="main"] {
+    padding: 0;
+}
 
-    /* Fix for course index drawer */
-    #courseindex.courseindex {
-        overflow-y: auto;
-        min-height: 100%;
-    }
+/* Fix for course index drawer */
+#courseindex.courseindex {
+    overflow-y: auto;
+    min-height: 100%;
+}
 
-    .drawer.drawer-left.show #courseindex-content {
-        display: block;
-    }
+.drawer.drawer-left.show #courseindex-content {
+    display: block;
+}
 
-    #courseindex-content {
-        height: 100%;
-        position: relative;
-    }
+#courseindex-content {
+    height: 100%;
+    position: relative;
+}
 
-    @media (max-width: 575px) {
-        #page-course-view-ocmooc #region-main {
-            padding: 0.25rem 0rem;
-        }
+@media (max-width: 575px) {
+    #page-course-view-ocmooc #region-main {
+        padding: 0.25rem 0;
     }
+}
 
-    /* Kurstitel + Kapitelname */
-    .format-ocmooc .header-maxwidth .page-context-header,
+/* Kurstitel + Kapitelname */
+.format-ocmooc .header-maxwidth .page-context-header,
+#moocnav .chapter-name {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+
+    .header-maxwidth,
     #moocnav .chapter-name {
-        margin-left: 1.25rem;
-        margin-right: 1.25rem;
+        padding: 0 15px;
     }
+}
 
-    @media (min-width: 768px) {
+/* Navigations Icons */
+.mooc-nav-list {
+    justify-content: center;
+}
 
-        .header-maxwidth,
-        #moocnav .chapter-name {
-            padding: 0 15px;
-        }
-    }
+#moocnav .mooc-nav-link {
+    color: #555;
+    padding: 5px 10px;
+    display: block;
+}
 
-    /* Navigations Icons */
-    .mooc-nav-list {
-        justify-content: center;
-    }
+#moocnav .nav-item.oc-nav-item .nav-link::before {
+    position: relative;
+    left: calc(50% - 15px);
+    content: "";
+    display: block;
+    background-image: url([[pix:format_ocmooc|icons/courseicon]]);
+    height: 28px;
+    width: 28px;
+    background-size: contain;
+    margin-right: 5px;
+}
 
-    #moocnav .mooc-nav-link {
-        color: #555;
-        padding: 5px 10px;
-        display: block;
-    }
+#moocnav .nav-item.oc-nav-item.forumtab .nav-link::before {
+    background-image: url([[pix:format_ocmooc|icons/forumicon]]);
+}
 
-    #moocnav .nav-item.oc-nav-item .nav-link::before {
-        position: relative;
-        left: calc(50% - 15px);
-        content: "";
-        display: block;
-        background-image: url([[pix:format_ocmooc|icons/courseicon]]);
-        height: 28px;
-        width: 28px;
-        background-size: contain;
-        margin-right: 5px;
-    }
+#moocnav .nav-item.oc-nav-item.participantstab .nav-link::before {
+    background-image: url([[pix:format_ocmooc|icons/participantsicon]]);
+}
 
-    #moocnav .nav-item.oc-nav-item.forumtab .nav-link::before {
-        background-image: url([[pix:format_ocmooc|icons/forumicon]]);
-    }
+#moocnav .nav-item.oc-nav-item.discussiontab .nav-link::before {
+    background-image: url([[pix:format_ocmooc|icons/discussionicon]]);
+}
 
-    #moocnav .nav-item.oc-nav-item.participantstab .nav-link::before {
-        background-image: url([[pix:format_ocmooc|icons/participantsicon]]);
-    }
+#moocnav .nav-item.oc-nav-item.badgestab .nav-link::before {
+    background-image: url([[pix:format_ocmooc|icons/badgeicon]]);
+}
 
-    #moocnav .nav-item.oc-nav-item.discussiontab .nav-link::before {
-        background-image: url([[pix:format_ocmooc|icons/discussionicon]]);
-    }
+#moocnav .nav-item.oc-nav-item.forumlisttab .nav-link::before {
+    background-image: url([[pix:format_ocmooc|icons/discussionicon]]);
+}
 
-    #moocnav .nav-item.oc-nav-item.badgestab .nav-link::before {
-        background-image: url([[pix:format_ocmooc|icons/badgeicon]]);
-    }
+#moocnav .nav-item.oc-nav-item.socialmediatab .nav-link::before {
+    background-image: url([[pix:format_ocmooc|icons/socialmediaicon]]);
+}
 
-    #moocnav .nav-item.oc-nav-item.forumlisttab .nav-link::before {
-        background-image: url([[pix:format_ocmooc|icons/discussionicon]]);
-    }
+#moocnav .nav-item.oc-nav-item.moretab .nav-link::before {
+    background-image: url([[pix:theme_boost|fp/setting]]);
+    opacity: 0.66;
+}
 
-    #moocnav .nav-item.oc-nav-item.socialmediatab .nav-link::before {
-        background-image: url([[pix:format_ocmooc|icons/socialmediaicon]]);
-    }
+/* Kursdraweranpassung */
+.format-ocmooc .courseindex [data-number="0"] {
+    display: none;
+}
 
-    #moocnav .nav-item.oc-nav-item.moretab .nav-link::before {
-        background-image: url([[pix:theme_boost|fp/setting]]);
-        opacity: 0.66;
-    }
+ul#oc-coursenavlist {
+    margin-left: auto;
+    margin-right: auto;
+    list-style-type: none;
+    padding: 0;
+    text-align: center;
+    max-width: 1080px;
+    width: 80%;
+    min-width: 275px;
+}
 
-    /* Kursdraweranpassung */
-    .format-ocmooc .courseindex [data-number="0"] {
-        display: none;
-    }
-
-    ul#oc-coursenavlist {
-        margin-left: auto;
-        margin-right: auto;
-        list-style-type: none;
-        padding: 0px;
-        text-align: center;
-        max-width: 1080px;
-        width: 80%;
-        min-width: 275px;
-    }
-
-    @media only screen and (min-width: 768px) and (max-width: 979px) {
-        #oc-chapters-navigation.wrap {
-            max-width: 610px;
-        }
-    }
-
+@media only screen and (min-width: 768px) and (max-width: 979px) {
     #oc-chapters-navigation.wrap {
-        position: relative;
-        margin: 20px auto 30px auto;
-        width: calc(284px * 3 + 76px);
-        max-width: 100%
+        max-width: 610px;
     }
+}
 
-    .oc-chapter-mask {
-        display: flex;
-        max-width: calc(100% - 76px);
-        overflow: hidden;
-        margin: 0 auto;
-        -webkit-box-pack: center !important;
-        -ms-flex-pack: center !important;
-        justify-content: center !important;
-    }
+#oc-chapters-navigation.wrap {
+    position: relative;
+    margin: 20px auto 30px auto;
+    width: calc(284px * 3 + 76px);
+    max-width: 100%;
+}
 
-    #oc-chapters-nav-inner.frame {
-        width: calc(284px * 3) !important;
-        min-width: calc(284px * 3) !important;
-    }
+.oc-chapter-mask {
+    display: flex;
+    max-width: calc(100% - 76px);
+    overflow: hidden;
+    margin: 0 auto;
+    -webkit-box-pack: center !important;
+    -ms-flex-pack: center !important;
+    justify-content: center !important;
+}
 
-    #oc-chapters-slider {
-        transition: translate 0.5s ease-in-out 0s;
-        will-change: translate;
-    }
+#oc-chapters-nav-inner.frame {
+    width: calc(284px * 3) !important;
+    min-width: calc(284px * 3) !important;
+}
 
-    #oc-chapters-nav-inner.frame ul li {
-        float: left;
-        width: 280px;
-        height: 156px;
-        margin: 0px 4px 0px auto;
-        padding: 0;
-        background: #ddd;
-        color: #ddd;
-        cursor: pointer;
-        z-index: 10;
-        vertical-align: middle;
-    }
+#oc-chapters-slider {
+    transition: translate 0.5s ease-in-out 0s;
+    will-change: translate;
+}
 
-    #oc-chapters-nav-inner.frame ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        height: 100%;
-        vertical-align: middle;
-    }
+#oc-chapters-nav-inner.frame ul li {
+    float: left;
+    width: 280px;
+    height: 156px;
+    margin: 0 4px 0 auto;
+    padding: 0;
+    background: #ddd;
+    color: #ddd;
+    cursor: pointer;
+    z-index: 10;
+    vertical-align: middle;
+}
 
-    #oc-chapters-nav-inner.frame ul li img {
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        text-align: center;
-        opacity: 0.6;
-        object-fit: cover;
-    }
+#oc-chapters-nav-inner.frame ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    vertical-align: middle;
+}
 
-    #oc-chapters-nav-inner.frame ul li a:hover img {
-        opacity: 1;
-    }
+#oc-chapters-nav-inner.frame ul li img {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    text-align: center;
+    opacity: 0.6;
+    object-fit: cover;
+}
 
-    #oc-chapters-nav-inner.frame ul li.active img,
-    #oc-chapters-nav-inner.frame ul li.center img {
-        opacity: 1;
-    }
+#oc-chapters-nav-inner.frame ul li a:hover img {
+    opacity: 1;
+}
 
-    #oc-chapters-nav-inner.frame ul li .activicon {
-        position: absolute;
-        top: -1.25rem;
-        font-size: 40px;
-        width: 40px;
-        margin-left: 240px;
-        text-align: center;
-        height: 40px;
-        text-shadow: 0.5px 2px 1px rgba(255, 255, 255, 0.75);
-        display: none;
-    }
+#oc-chapters-nav-inner.frame ul li.active img,
+#oc-chapters-nav-inner.frame ul li.center img {
+    opacity: 1;
+}
 
-    #oc-chapters-nav-inner.frame ul li.active .activicon {
-        display: block;
-    }
+#oc-chapters-nav-inner.frame ul li .activicon {
+    position: absolute;
+    top: -1.25rem;
+    font-size: 40px;
+    width: 40px;
+    margin-left: 240px;
+    text-align: center;
+    height: 40px;
+    text-shadow: 0.5px 2px 1px rgba(255, 255, 255, 0.75);
+    display: none;
+}
 
-    #oc-chapters-nav-inner.frame ul li .icon.noimage {
-        position: relative;
-        left: 8rem;
-        top: 3.25rem;
-        font-size: 2.75rem;
-        width: 280px;
-        height: 45px;
-        text-align: center;
-        display: block;
-        opacity: 0.25;
-    }
+#oc-chapters-nav-inner.frame ul li.active .activicon {
+    display: block;
+}
 
-    .chapters-control-prev,
-    .chapters-control-next {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 38px;
-        padding: 0;
-        color: #fff;
-        text-align: center;
-        background: none;
-        border: 0;
-        text-decoration: none;
-        opacity: .5;
-        transition: opacity 0.15s ease;
-    }
+#oc-chapters-nav-inner.frame ul li .icon.noimage {
+    position: relative;
+    left: 8rem;
+    top: 3.25rem;
+    font-size: 2.75rem;
+    width: 280px;
+    height: 45px;
+    text-align: center;
+    display: block;
+    opacity: 0.25;
+}
 
-    .chapters-control-prev .icon,
-    .chapters-control-next .icon {
-        font-size: 30px;
-        text-align: center;
-        width: 100%;
-        height: 40px;
-    }
+.chapters-control-prev,
+.chapters-control-next {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    padding: 0;
+    color: #fff;
+    text-align: center;
+    background: none;
+    border: 0;
+    text-decoration: none;
+    opacity: .5;
+    transition: opacity 0.15s ease;
+}
 
-    .chapters-control-prev {
-        left: 0;
-        padding: 0 0.75rem 0 0 !important;
-    }
+.chapters-control-prev .icon,
+.chapters-control-next .icon {
+    font-size: 30px;
+    text-align: center;
+    width: 100%;
+    height: 40px;
+}
 
-    .chapters-control-next {
-        right: 0;
-        padding: 0 0 0 0.75rem !important;
-    }
+.chapters-control-prev {
+    left: 0;
+    padding: 0 0.75rem 0 0 !important;
+}
 
-    .chapters-control-prev:target,
-    .chapters-control-next:target {
-        scroll-margin-top: unset;
-    }
+.chapters-control-next {
+    right: 0;
+    padding: 0 0 0 0.75rem !important;
+}
 
-    .chapters-control-prev:hover,
-    .chapters-control-next:hover,
-    .chapters-control-prev:focus,
-    .chapters-control-next:focus {
-        text-decoration: none;
-        outline: 0;
-        box-shadow: none !important;
-        opacity: 1;
-    }
+.chapters-control-prev:target,
+.chapters-control-next:target {
+    scroll-margin-top: unset;
+}
 
-    .ocmooc-navigation {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        align-items: center;
-    }
+.chapters-control-prev:hover,
+.chapters-control-next:hover,
+.chapters-control-prev:focus,
+.chapters-control-next:focus {
+    text-decoration: none;
+    outline: 0;
+    box-shadow: none !important;
+    opacity: 1;
+}
 
-    .ocmooc-navigation li {
-        margin: 0px;
-        width: 96px;
-        height: 70px;
-        /* Set the desired height */
-    }
+.ocmooc-navigation {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
 
-    .ocmooc-navigation li:first-child,
-    .ocmooc-navigation li:last-child {
-        width: 30px;
-    }
+.ocmooc-navigation li {
+    margin: 0;
+    width: 96px;
+    height: 70px;
+    /* Set the desired height */
+}
 
-    .ocmooc-navigation li.button-item {
-        width: 96px;
-    }
+.ocmooc-navigation li:first-child,
+.ocmooc-navigation li:last-child {
+    width: 30px;
+}
 
-    .ocmooc-navigation li button,
-    .ocmooc-navigation li a {
-        width: 100%;
-        height: 100%;
-        /* Make the buttons and links fill the entire height of their parent */
-        background-color: #f8f9fa;
-        border: 0px solid #f8f9fa;
-        border-width: 0px 1px;
-        padding: 5px 10px;
-        font-size: 14px;
-        cursor: pointer;
-        text-align: center;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+.ocmooc-navigation li.button-item {
+    width: 96px;
+}
 
-    .ocmooc-navigation li button:hover,
-    .ocmooc-navigation li a:hover {
-        background-color: #eaeaea;
-        border-color: #eaeaea;
-    }
+.ocmooc-navigation li button,
+.ocmooc-navigation li a {
+    width: 100%;
+    height: 100%;
+    /* Make the buttons and links fill the entire height of their parent */
+    background-color: #f8f9fa;
+    border: 0 solid #f8f9fa;
+    border-width: 0 1px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-    .ocmooc-navigation li button:focus-visible,
-    .ocmooc-navigation li a:focus-visible {
-        outline: 2px solid #0f6cbf;
-        outline-offset: -2px;
-    }
+.ocmooc-navigation li button:hover,
+.ocmooc-navigation li a:hover {
+    background-color: #eaeaea;
+    border-color: #eaeaea;
+}
 
-    .ocmooc-navigation li.active a {
-        background-color: #ffffff;
-        border-color: #dee2e6;
-    }
+.ocmooc-navigation li button:focus-visible,
+.ocmooc-navigation li a:focus-visible {
+    outline: 2px solid #0f6cbf;
+    outline-offset: -2px;
+}
 
-    @media (max-width: 767.98px) {
+.ocmooc-navigation li.active a {
+    background-color: #fff;
+    border-color: #dee2e6;
+}
 
-        .format-ocmooc .nav-tabs:not(.more-nav) .nav-link,
-        .format-ocmooc .nav-pills .nav-link {
-            border: 1px solid transparent;
-            background-color: transparent;
-            margin: 0 0 -1px 0;
-            padding: 0.25rem;
-        }
-    }
+@media (max-width: 767.98px) {
 
-
-    /* Lektionsnavigation */
-    #oc-section-navigation {
-        border-top: 1px solid #dee2e6;
-        border-bottom: 1px solid #dee2e6;
-    }
-
-    #oc-section-navigation .mooc-navigation {
-        max-width: 840px;
-        background-color: #fff;
-    }
-
-    /* MOOC Content Anpassungen */
-    @media (min-width: 992px) {
-        #page.drawers.show-drawer-left {
-            padding-left: 0px;
-        }
-    }
-
-    .course-content ul.ocmooc {
-        max-width: 880px;
-        margin: 0 auto 1rem auto;
-    }
-
-    /* Content area */
-    .course-content .ocmooc {
-        padding-left: 0px;
-    }
-
-    .section .label .contentwithoutlink,
-    .section .label .activityinstance {
-        padding: 0px;
-    }
-
-    .ocmooc .activity-item:not(.activityinline) {
+    .format-ocmooc .nav-tabs:not(.more-nav) .nav-link,
+    .format-ocmooc .nav-pills .nav-link {
         border: 1px solid transparent;
-    }
-
-    .ocmooc .course-section-header,
-    .ocmooc .chapter-name {
-        padding: 1rem 1.25rem 0.5rem 1.25rem;
-    }
-
-    .format-ocmooc.path-course-view li.activity>.activity-item {
-        padding: 0.25rem 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-        .ocmooc .course-section-header {
-            padding: 1rem 1.5rem 0.5rem 1.5rem;
-        }
-
-        .format-ocmooc.path-course-view li.activity>.activity-item {
-            padding: 0.75rem 1.5rem;
-        }
-    }
-
-    .ocmooc .activity-item .activity-information {
-        margin-bottom: 0.5rem;
-    }
-
-    .ocmooc .section .label .contentwithoutlink,
-    .section .label .activityinstance {
-        padding-right: 0px;
-    }
-
-    .editing .ocmooc .section .activity .contentwithoutlink,
-    .editing .ocmooc .section .activity .activityinstance {
-        padding-right: 40px;
-    }
-
-    .ocmooc .course-section-header .icons-collapse-expand {
-        display: none;
-    }
-
-    .ocmooc .activity-item.hiddenactivity,
-    .editing .ocmooc .activity-item:hover {
-        background-color: #ffffff;
-    }
-
-    .editing .ocmooc .activity-item:hover {
-        border-color: #eaeaea;
-    }
-
-
-    /* Footer Navigation */
-    .oc-div-footerlinks {
-        margin: 0 0.5rem;
-    }
-
-    .oc-div-footerlinks #oc-div-prevlection,
-    .oc-div-footerlinks #oc-div-nextlection {
-        /*min-width: 175px;*/
-        display: flex;
-        align-items: center;
-    }
-
-    .oc-div-footerlinks .btn.inactive {
-        cursor: default !important;
-        -webkit-user-select: none !important;
-        -ms-user-select: none;
-        pointer-events: none;
-        opacity: 0.7;
-    }
-
-    /* ---- Neue Anpassungen --- */
-    /* SCSS for course layout */
-    /* Kapitelnavigation */
-    #page-course-view-ocmooc.format-ocmooc #topofscroll>.secondary-navigation,
-    .format-ocmooc.path-course #topofscroll>.secondary-navigation {
-        max-width: 100px;
-        float: right;
-        padding-bottom: 0px;
-        margin-right: 15px;
-        display: none;
-    }
-
-    #page-course-view-ocmooc.editing #topofscroll>.secondary-navigation,
-    .format-ocmooc.path-course.editing #topofscroll>.secondary-navigation {
-        display: block;
-    }
-
-    #page-course-view-ocmooc #topofscroll>.secondary-navigation .navigation,
-    .format-ocmooc.path-course #topofscroll>.secondary-navigation .navigation {
-        padding: 0;
         background-color: transparent;
+        margin: 0 0 -1px 0;
+        padding: 0.25rem;
+    }
+}
+
+
+/* Lektionsnavigation */
+#oc-section-navigation {
+    border-top: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+}
+
+#oc-section-navigation .mooc-navigation {
+    max-width: 840px;
+    background-color: #fff;
+}
+
+/* MOOC Content Anpassungen */
+@media (min-width: 992px) {
+    #page.drawers.show-drawer-left {
+        padding-left: 0;
+    }
+}
+
+.course-content ul.ocmooc {
+    max-width: 880px;
+    margin: 0 auto 1rem auto;
+}
+
+/* Content area */
+.course-content .ocmooc {
+    padding-left: 0;
+}
+
+.section .label .contentwithoutlink,
+.section .label .activityinstance {
+    padding: 0;
+}
+
+.ocmooc .activity-item:not(.activityinline) {
+    border: 1px solid transparent;
+}
+
+.ocmooc .course-section-header,
+.ocmooc .chapter-name {
+    padding: 1rem 1.25rem 0.5rem 1.25rem;
+}
+
+.format-ocmooc.path-course-view li.activity > .activity-item {
+    padding: 0.25rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .ocmooc .course-section-header {
+        padding: 1rem 1.5rem 0.5rem 1.5rem;
     }
 
-    #page-course-view-ocmooc #topofscroll>.secondary-navigation .navigation .nav-link.active {
-        border-bottom: 0px;
-        padding-top: 10px;
-        border-top: 1px solid transparent;
+    .format-ocmooc.path-course-view li.activity > .activity-item {
+        padding: 0.75rem 1.5rem;
     }
+}
 
-    #page-course-view-ocmooc #topofscroll>.secondary-navigation .navigation .nav-link.active:hover,
-    .format-ocmooc.path-course #topofscroll>.secondary-navigation .navigation .nav-link.active:hover {
-        border-top: 1px solid #dee2e6;
-    }
+.ocmooc .activity-item .activity-information {
+    margin-bottom: 0.5rem;
+}
 
-    #page-course-view-ocmooc #region-main .secondary-navigation .navigation {
-        background-color: #f8f9fa;
-        border-top: 1px solid #dee2e6;
-    }
+.ocmooc .section .label .contentwithoutlink,
+.section .label .activityinstance {
+    padding-right: 0;
+}
 
-    #page-course-view-ocmooc .secondary-navigation .navigation .nav-tabs {
-        background-color: transparent;
-    }
+.editing .ocmooc .section .activity .contentwithoutlink,
+.editing .ocmooc .section .activity .activityinstance {
+    padding-right: 40px;
+}
 
-    #page-course-view-ocmooc .topofscoll .secondary-navigation .navigation .nav-tabs {
-        flex-wrap: nowrap;
-    }
+.ocmooc .course-section-header .icons-collapse-expand {
+    display: none;
+}
 
-    #page-course-view-ocmooc #region-main .moremenu .nav-link:hover,
-    #page-course-view-ocmooc #region-main .moremenu .nav-link:focus {
-        border-color: transparent;
-        background-color: #ffffff;
-    }
+.ocmooc .activity-item.hiddenactivity,
+.editing .ocmooc .activity-item:hover {
+    background-color: #fff;
+}
 
-    #moocnav .moremenu {
-        height: auto;
-    }
-
-    #page-course-view-ocmooc .secondary-navigation .navigation .nav-link:hover,
-    #page-course-view-ocmooc .secondary-navigation .navigation .nav-link:focus {
-        border-bottom-color: transparent;
-        background-color: #ffffff;
-    }
-
-    /* Content area */
-    .section .activity.modtype_label.label {
-        outline: none;
-    }
-
-    /* Certificates */
-    .ocmooc-certificates {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 1.5rem;
-    }
-
-    /* -- Badge-Seite -- */
-    .ocmooc-badges {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 1.5rem;
-    }
-
-    .ocmooc-badges .bage-all-badges ul,
-    .ocmooc-badges .bage-my-badges ul {
-        display: flex;
-        flex-wrap: wrap;
-        list-style: none;
-        padding: 0;
-    }
-
-    .ocmooc-badges .bage-all-badges li,
-    .ocmooc-badges .bage-my-badges li {
-        list-style: none;
-        display: list-item;
-        text-align: center;
-        padding: 0.75rem;
-        min-width: 20%;
-    }
-
-    .ocmooc-badges .bage-all-badges li img,
-    .ocmooc-badges .bage-my-badges li img {
-        max-width: 75px;
-    }
-
-    .ocmooc-badges .badge-name {
-        display: block;
-    }
-
-    /* -- Forum List Seite -- */
-    .ocmooc-forumlist {
-        max-width: 920px;
-        margin: 0 auto;
-        padding: 1.5rem;
-    }
-
-    .ocmooc-forumlist .forumlist-all ul {
-        list-style: none;
-    }
-
-    .ocmooc-forumlist .forumlist-all li {
-        list-style: none;
-        display: list-item;
-        text-align: left;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-        padding: 1rem;
-        margin: 1rem;
-    }
-
-    .ocmooc-forumlist .forumlist-all li img {
-        background-color: #089cb2;
-        border: 0.7rem solid #089cb2;
-        border-radius: 5px;
-        filter: invert(100%);
-    }
+.editing .ocmooc .activity-item:hover {
+    border-color: #eaeaea;
+}
 
 
-    .ocmooc-forumlist .fl-intro {
-        text-align: left;
-    }
+/* Footer Navigation */
+.oc-div-footerlinks {
+    margin: 0 0.5rem;
+}
+
+.oc-div-footerlinks #oc-div-prevlection,
+.oc-div-footerlinks #oc-div-nextlection {
+    /*min-width: 175px;*/
+    display: flex;
+    align-items: center;
+}
+
+.oc-div-footerlinks .btn.inactive {
+    cursor: default !important;
+    -webkit-user-select: none !important;
+    -ms-user-select: none;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* ---- Neue Anpassungen --- */
+/* SCSS for course layout */
+/* Kapitelnavigation */
+#page-course-view-ocmooc.format-ocmooc #topofscroll > .secondary-navigation,
+.format-ocmooc.path-course #topofscroll > .secondary-navigation {
+    max-width: 100px;
+    float: right;
+    padding-bottom: 0;
+    margin-right: 15px;
+    display: none;
+}
+
+#page-course-view-ocmooc.editing #topofscroll > .secondary-navigation,
+.format-ocmooc.path-course.editing #topofscroll > .secondary-navigation {
+    display: block;
+}
+
+#page-course-view-ocmooc #topofscroll > .secondary-navigation .navigation,
+.format-ocmooc.path-course #topofscroll > .secondary-navigation .navigation {
+    padding: 0;
+    background-color: transparent;
+}
+
+#page-course-view-ocmooc #topofscroll > .secondary-navigation .navigation .nav-link.active {
+    border-bottom: 0;
+    padding-top: 10px;
+    border-top: 1px solid transparent;
+}
+
+#page-course-view-ocmooc #topofscroll > .secondary-navigation .navigation .nav-link.active:hover,
+.format-ocmooc.path-course #topofscroll > .secondary-navigation .navigation .nav-link.active:hover {
+    border-top: 1px solid #dee2e6;
+}
+
+#page-course-view-ocmooc #region-main .secondary-navigation .navigation {
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+
+#page-course-view-ocmooc .secondary-navigation .navigation .nav-tabs {
+    background-color: transparent;
+}
+
+#page-course-view-ocmooc .topofscoll .secondary-navigation .navigation .nav-tabs {
+    flex-wrap: nowrap;
+}
+
+#page-course-view-ocmooc #region-main .moremenu .nav-link:hover,
+#page-course-view-ocmooc #region-main .moremenu .nav-link:focus {
+    border-color: transparent;
+    background-color: #fff;
+}
+
+#moocnav .moremenu {
+    height: auto;
+}
+
+#page-course-view-ocmooc .secondary-navigation .navigation .nav-link:hover,
+#page-course-view-ocmooc .secondary-navigation .navigation .nav-link:focus {
+    border-bottom-color: transparent;
+    background-color: #fff;
+}
+
+/* Content area */
+.section .activity.modtype_label.label {
+    outline: none;
+}
+
+/* Certificates */
+.ocmooc-certificates {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* -- Badge-Seite -- */
+.ocmooc-badges {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.ocmooc-badges .bage-all-badges ul,
+.ocmooc-badges .bage-my-badges ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+}
+
+.ocmooc-badges .bage-all-badges li,
+.ocmooc-badges .bage-my-badges li {
+    list-style: none;
+    display: list-item;
+    text-align: center;
+    padding: 0.75rem;
+    min-width: 20%;
+}
+
+.ocmooc-badges .bage-all-badges li img,
+.ocmooc-badges .bage-my-badges li img {
+    max-width: 75px;
+}
+
+.ocmooc-badges .badge-name {
+    display: block;
+}
+
+/* -- Forum List Seite -- */
+.ocmooc-forumlist {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.ocmooc-forumlist .forumlist-all ul {
+    list-style: none;
+}
+
+.ocmooc-forumlist .forumlist-all li {
+    list-style: none;
+    display: list-item;
+    text-align: left;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 1rem;
+    margin: 1rem;
+}
+
+.ocmooc-forumlist .forumlist-all li img {
+    background-color: #089cb2;
+    border: 0.7rem solid #089cb2;
+    border-radius: 5px;
+    filter: invert(100%);
+}
 
 
-    /* ----------- LOL andere datei highlight ----------------  */
-    /* SCSS for marking areas width icons an colors*/
-    /* this is loaded from the post.scss.*/
+.ocmooc-forumlist .fl-intro {
+    text-align: left;
+}
 
-    /* Runde Bilder */
-    .img-circle {
-        -webkit-border-radius: 50%;
-        -moz-border-radius: 50%;
-        border-radius: 50%;
-    }
 
-    /* Bereichskennzeichnung */
+/* ----------- LOL andere datei highlight ----------------  */
+/* SCSS for marking areas width icons an colors*/
+/* this is loaded from the post.scss.*/
+
+/* Runde Bilder */
+.img-circle {
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+}
+
+/* Bereichskennzeichnung */
+.book-grey,
+.paragraph-blue,
+.math-blue,
+.example-green,
+.quest-orange,
+.cal-green,
+.download-blue,
+.pay-green,
+.important-purple,
+.education-orange,
+.browsercheck-blue,
+.quiz-green,
+.watch-turquoise,
+.link-pink,
+.docs-grey,
+.recommend-grey,
+.certificate-yellow,
+.forum-blue,
+.zitat-blue,
+.scorm-violet,
+.summary-dark,
+.target-dark,
+.task-blue {
+    background-color: #30ade7;
+    background-size: 65px 65px;
+    background-position: 5px 0;
+    background-repeat: no-repeat;
+    margin-bottom: 20px;
+    margin-left: 0;
+    padding: 15px 20px 15px 75px;
+    min-height: 70px;
+}
+
+@media (max-width: 480px) {
+
     .book-grey,
     .paragraph-blue,
     .math-blue,
@@ -625,629 +661,626 @@
     .summary-dark,
     .target-dark,
     .task-blue {
-        background-color: #30ade7;
-        background-size: 65px 65px;
-        background-position: 5px 0px;
-        background-repeat: no-repeat;
-        margin-bottom: 20px;
-        margin-left: 0px;
-        padding: 15px 20px 15px 75px;
-        min-height: 70px;
-    }
-
-    @media (max-width: 480px) {
-
-        .book-grey,
-        .paragraph-blue,
-        .math-blue,
-        .example-green,
-        .quest-orange,
-        .cal-green,
-        .download-blue,
-        .pay-green,
-        .important-purple,
-        .education-orange,
-        .browsercheck-blue,
-        .quiz-green,
-        .watch-turquoise,
-        .link-pink,
-        .docs-grey,
-        .recommend-grey,
-        .certificate-yellow,
-        .forum-blue,
-        .zitat-blue,
-        .scorm-violet,
-        .summary-dark,
-        .target-dark,
-        .task-blue {
-            background-size: 45px 45px;
-            padding: 45px 20px 15px 15px;
-        }
-    }
-
-    .quest-orange,
-    .cal-green,
-    .download-blue,
-    .pay-green,
-    .important-purple,
-    .education-orange,
-    .browsercheck-blue,
-    .quiz-green,
-    .watch-turquoise,
-    .link-pink,
-    .docs-grey,
-    .recommend-grey,
-    .certificate-yellow,
-    .forum-blue,
-    .zitat-blue,
-    .scorm-violet,
-    .summary-dark,
-    .target-dark,
-    .task-blue {
-        color: #fff;
-    }
-
-    .quest-orange a,
-    .cal-green a,
-    .download-blue a,
-    .pay-green a,
-    .important-purple a,
-    .education-orange a,
-    .browsercheck-blue a,
-    .quiz-green a,
-    .watch-turquoise a,
-    .link-pink a,
-    .docs-grey a,
-    .recommend-grey a,
-    .certificate-yellow a,
-    .forum-blue a,
-    .zitat-blue a,
-    .scorm-violet a,
-    .summary-dark a,
-    .target-dark a,
-    .task-blue a {
-        color: #fff;
-        text-decoration: underline;
-    }
-
-    .quest-orange a:hover,
-    .cal-green a:hover,
-    .download-blue a:hover,
-    .pay-green a:hover,
-    .important-purple a:hover,
-    .education-orange a:hover,
-    .browsercheck-blue a:hover,
-    .quiz-green a:hover,
-    .watch-turquoise a:hover,
-    .link-pink a:hover,
-    .docs-grey a:hover,
-    .recommend-grey a:hover,
-    .certificate-yellow a:hover,
-    .forum-blue a:hover,
-    .zitat-blue a:hover,
-    .scorm-violet a:hover,
-    .summary-dark a:hover,
-    .target-dark a:hover,
-    .task-blue a:hover {
-        color: rgba(255, 255, 255, 0.85);
-    }
-
-    .book-grey,
-    .paragraph-blue,
-    .math-blue,
-    .example-green {
-        color: #333;
-        background-color: #efefef;
-    }
-
-    .book-grey a,
-    .paragraph-blue a,
-    .math-blue a,
-    .example-green a {
-        color: #333;
-        text-decoration: underline;
-    }
-
-    .book-grey a:hover,
-    .paragraph-blue a:hover,
-    .math-blue a:hover,
-    .example-green a:hover {
-        color: #1a1a1a;
-    }
-
-
-    .task-blue {
-        background-color: #30ade7;
-        background-image: url([[pix:format_ocmooc|icons/task]]);
-    }
-
-    .book-grey {
-        background-color: #efefef;
-        background-image: url([[pix:format_ocmooc|icons/book]]);
-    }
-
-    .paragraph-blue {
-        background-color: #c3dbea;
-        background-image: url([[pix:format_ocmooc|icons/paragraph-dark]]);
-    }
-
-    .math-blue {
-        background-color: #bfd8d7;
-        background-image: url([[pix:format_ocmooc|icons/formel]]);
-    }
-
-    .example-green {
-        background-color: #a7d2ac;
-        background-image: url([[pix:format_ocmooc|icons/example]]);
-    }
-
-    .quest-orange {
-        background-color: #f7941e;
-        background-image: url([[pix:format_ocmooc|icons/question]]);
-    }
-
-    .cal-green {
-        background-color: #8cc63f;
-        background-image: url([[pix:format_ocmooc|icons/calendar]]);
-    }
-
-    .download-blue {
-        background-color: #0c5374;
-        background-image: url([[pix:format_ocmooc|icons/download]]);
-    }
-
-    .pay-green {
-        background-color: #006837;
-        background-image: url([[pix:format_ocmooc|icons/euro]]);
-    }
-
-    .important-purple {
-        background-color: #534c91;
-        background-image: url([[pix:format_ocmooc|icons/important]]);
-    }
-
-    .education-orange {
-        background-color: #ea621f;
-        background-image: url([[pix:format_ocmooc|icons/education]]);
-    }
-
-    .browsercheck-blue {
-        background-color: #687497;
-        background-image: url([[pix:format_ocmooc|icons/check]]);
-    }
-
-    .quiz-green {
-        background-color: #0e9a8e;
-        background-image: url([[pix:format_ocmooc|icons/quiz]]);
-        background-position: 0px 8px;
-    }
-
-    .watch-turquoise {
-        background-color: #71b0b0;
-        background-image: url([[pix:format_ocmooc|icons/eye]]);
-    }
-
-    .link-pink {
-        background-color: #bf3e6f;
-        background-image: url([[pix:format_ocmooc|icons/link]]);
-    }
-
-    .docs-grey {
-        background-color: #b2b2b2;
-        background-image: url([[pix:format_ocmooc|icons/document]]);
-    }
-
-    .recommend-grey {
-        background-color: #a2a4af;
-        background-image: url([[pix:format_ocmooc|icons/attention]]);
-    }
-
-    .certificate-yellow {
-        background-color: #fdc60b;
-        background-image: url([[pix:format_ocmooc|icons/certificate]]);
-    }
-
-    .forum-blue {
-        background-color: #26769d;
-        background-image: url([[pix:format_ocmooc|icons/forum]]);
-    }
-
-    .zitat-blue {
-        background-color: #2e90c0;
-        background-image: url([[pix:format_ocmooc|icons/quote]]);
-    }
-
-    .scorm-violet {
-        background-color: #80559d;
-        background-image: url([[pix:format_ocmooc|icons/scorm]]);
-    }
-
-    .summary-dark {
-        background-color: #646879;
-        background-image: url([[pix:format_ocmooc|icons/summary]]);
-    }
-
-    .target-dark {
-        background-color: #76144a;
-        background-image: url([[pix:format_ocmooc|icons/target]]);
-    }
-
-    /*------------------- LOL andere datei accoreon ------------------ */
-    /* Anpassung HTML5-Accordion */
-    .accordion {
-        position: relative;
-        margin-bottom: 3px;
-        width: 100%;
-        overflow: hidden;
-    }
-
-    .accordion+p {
-        margin-top: 20px;
-    }
-
-    p+.accordion {
-        margin-top: 20px;
-    }
-
-    .accordion input {
-        position: absolute;
-        opacity: 0;
-        z-index: -1;
-    }
-
-    .accordion label {
-        position: relative;
-        display: block !important;
-        margin-bottom: 0;
-        margin-right: 10px;
-        background-color: #ededed;
-        font-weight: 600;
-        line-height: 22px;
-        cursor: pointer;
-        width: 100%;
-        padding-left: 10px !important;
-        padding: 7px 7px 7px 7px;
-        border: 1px solid #ccc;
-        box-sizing: border-box;
-        -moz-box-sizing: border-box;
-        -webkit-box-sizing: border-box;
-    }
-
-    .accordion_content {
-        max-height: 0;
-        overflow: hidden;
-        background-color: #fefefe;
-        -webkit-transition: max-height .35s;
-        -o-transition: max-height .35s;
-        transition: max-height .35s;
-        border: 1px solid #ccc;
-        border-top: 0;
-        border-bottom: 0;
-        box-sizing: border-box;
-        -moz-box-sizing: border-box;
-        -webkit-box-sizing: border-box;
-    }
-
-    .accordion_content p {
-        margin: 10px;
-    }
-
-    .accordion input:checked~.accordion_content {
-        max-height: none;
-        height: auto;
-        border-bottom: 1px solid #ccc;
-    }
-
-    .full_color input:checked~.accordion_content {
-        max-height: none;
-        height: auto;
-        border-bottom: none;
-    }
-
-    .accordion input[type=checkbox]+label::before {
-        content: "\25BA";
-        padding-right: 10px;
-        font-family: Arial, sans-serif;
-        font-size: 14px;
-    }
-
-    .accordion input[type=checkbox]:checked+label::before {
-        content: "\25BC";
-        padding-right: 10px;
-        font-family: unset;
-    }
-
-    .accordion.green label,
-    .accordion.red label,
-    .accordion.blue label,
-    .accordion.light-blue label,
-    .accordion.purple label,
-    .accordion.orange label,
-    .accordion.dark-blue label,
-    .accordion.blue-gray label,
-    .accordion.pink label,
-    .accordion.turquoise label,
-    .accordion.red-orange label,
-    .accordion.yellow label {
-        border: none;
-        color: white;
-    }
-
-    .accordion.green label {
-        background-color: rgba(140, 198, 63, 1);
-    }
-
-    .accordion.orange label {
-        background-color: rgba(247, 148, 30, 1);
-    }
-
-    .accordion.blue label {
-        background-color: rgba(48, 173, 231, 1);
-    }
-
-    .accordion.light-blue label {
-        background-color: rgba(131, 206, 241, 1);
-    }
-
-    .accordion.purple label {
-        background-color: rgba(83, 76, 145, 1);
-    }
-
-    .accordion.dark-blue label {
-        background-color: rgba(38, 118, 157, 1);
-    }
-
-    .accordion.yellow label {
-        background-color: rgba(253, 198, 11, 1);
-    }
-
-    .accordion.turquoise label {
-        background-color: rgba(14, 154, 142, 1);
-    }
-
-    .accordion.pink label {
-        background-color: rgba(191, 62, 111, 1);
-    }
-
-    .accordion.red label {
-        background-color: rgba(209, 33, 33, 1);
-    }
-
-    .accordion.red-orange label {
-        background-color: rgba(234, 98, 31, 1);
-    }
-
-    .accordion.blue-gray label {
-        background-color: rgba(104, 116, 151, 1);
-    }
-
-    .accordion.full_color>.accordion_content {
-        border: none;
-    }
-
-    .accordion.full_color p {
-        color: white;
-    }
-
-    .full_color.green .accordion_content {
-        background-color: rgba(140, 198, 63, 0.6);
-    }
-
-    .full_color.orange .accordion_content {
-        background-color: rgba(247, 148, 30, 0.5);
-    }
-
-    .full_color.blue .accordion_content {
-        background-color: rgba(48, 173, 231, 0.6)
-    }
-
-    .full_color.purple .accordion_content {
-        background-color: rgba(83, 76, 145, 0.5);
-    }
-
-    .full_color.dark-blue .accordion_content {
-        background-color: rgba(38, 118, 157, 0.5);
-    }
-
-    .full_color.yellow .accordion_content {
-        background-color: rgba(253, 198, 11, 0.6);
-    }
-
-    .full_color.turquoise .accordion_content {
-        background-color: rgba(14, 154, 142, 0.5);
-    }
-
-    .full_color.pink .accordion_content {
-        background-color: rgba(191, 62, 111, 0.5);
-    }
-
-    .full_color.red .accordion_content {
-        background-color: rgba(209, 33, 33, 0.5);
-    }
-
-    .full_color.red-orange .accordion_content {
-        background-color: rgba(234, 98, 31, 0.5);
-    }
-
-    .full_color.blue-gray .accordion_content {
-        background-color: rgba(104, 116, 151, 0.5);
-    }
-
-    /* Anpassungen HTML5-Akkordeon */
-    .acc_h {
-        margin-top: 10px;
-        width: 100%;
-        height: auto;
-        background-color: #f0f0f0;
-        border: solid 1px #d4d4d4;
-        cursor: pointer;
-        z-index: 1000;
-        box-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.07);
-    }
-
-    .acc_h h2 {
-        margin-top: 8px !important;
-        line-height: 25px !important;
-        font-size: 15px !important;
-        font-weight: bold;
-        padding-left: 37px;
-        padding-right: 10px;
-    }
-
-    .acc_h:hover {
-        background-color: #fafafa;
-    }
-
-    .acc_p {
-        width: 100%;
-        position: relative;
-        height: auto;
-        background-color: #ffffff;
-        display: none;
-    }
-
+        background-size: 45px 45px;
+        padding: 45px 20px 15px 15px;
+    }
+}
+
+.quest-orange,
+.cal-green,
+.download-blue,
+.pay-green,
+.important-purple,
+.education-orange,
+.browsercheck-blue,
+.quiz-green,
+.watch-turquoise,
+.link-pink,
+.docs-grey,
+.recommend-grey,
+.certificate-yellow,
+.forum-blue,
+.zitat-blue,
+.scorm-violet,
+.summary-dark,
+.target-dark,
+.task-blue {
+    color: #fff;
+}
+
+.quest-orange a,
+.cal-green a,
+.download-blue a,
+.pay-green a,
+.important-purple a,
+.education-orange a,
+.browsercheck-blue a,
+.quiz-green a,
+.watch-turquoise a,
+.link-pink a,
+.docs-grey a,
+.recommend-grey a,
+.certificate-yellow a,
+.forum-blue a,
+.zitat-blue a,
+.scorm-violet a,
+.summary-dark a,
+.target-dark a,
+.task-blue a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.quest-orange a:hover,
+.cal-green a:hover,
+.download-blue a:hover,
+.pay-green a:hover,
+.important-purple a:hover,
+.education-orange a:hover,
+.browsercheck-blue a:hover,
+.quiz-green a:hover,
+.watch-turquoise a:hover,
+.link-pink a:hover,
+.docs-grey a:hover,
+.recommend-grey a:hover,
+.certificate-yellow a:hover,
+.forum-blue a:hover,
+.zitat-blue a:hover,
+.scorm-violet a:hover,
+.summary-dark a:hover,
+.target-dark a:hover,
+.task-blue a:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.book-grey,
+.paragraph-blue,
+.math-blue,
+.example-green {
+    color: #333;
+    background-color: #efefef;
+}
+
+.book-grey a,
+.paragraph-blue a,
+.math-blue a,
+.example-green a {
+    color: #333;
+    text-decoration: underline;
+}
+
+.book-grey a:hover,
+.paragraph-blue a:hover,
+.math-blue a:hover,
+.example-green a:hover {
+    color: #1a1a1a;
+}
+
+
+.task-blue {
+    background-color: #30ade7;
+    background-image: url([[pix:format_ocmooc|icons/task]]);
+}
+
+.book-grey {
+    background-color: #efefef;
+    background-image: url([[pix:format_ocmooc|icons/book]]);
+}
+
+.paragraph-blue {
+    background-color: #c3dbea;
+    background-image: url([[pix:format_ocmooc|icons/paragraph-dark]]);
+}
+
+.math-blue {
+    background-color: #bfd8d7;
+    background-image: url([[pix:format_ocmooc|icons/formel]]);
+}
+
+.example-green {
+    background-color: #a7d2ac;
+    background-image: url([[pix:format_ocmooc|icons/example]]);
+}
+
+.quest-orange {
+    background-color: #f7941e;
+    background-image: url([[pix:format_ocmooc|icons/question]]);
+}
+
+.cal-green {
+    background-color: #8cc63f;
+    background-image: url([[pix:format_ocmooc|icons/calendar]]);
+}
+
+.download-blue {
+    background-color: #0c5374;
+    background-image: url([[pix:format_ocmooc|icons/download]]);
+}
+
+.pay-green {
+    background-color: #006837;
+    background-image: url([[pix:format_ocmooc|icons/euro]]);
+}
+
+.important-purple {
+    background-color: #534c91;
+    background-image: url([[pix:format_ocmooc|icons/important]]);
+}
+
+.education-orange {
+    background-color: #ea621f;
+    background-image: url([[pix:format_ocmooc|icons/education]]);
+}
+
+.browsercheck-blue {
+    background-color: #687497;
+    background-image: url([[pix:format_ocmooc|icons/check]]);
+}
+
+.quiz-green {
+    background-color: #0e9a8e;
+    background-image: url([[pix:format_ocmooc|icons/quiz]]);
+    background-position: 0 8px;
+}
+
+.watch-turquoise {
+    background-color: #71b0b0;
+    background-image: url([[pix:format_ocmooc|icons/eye]]);
+}
+
+.link-pink {
+    background-color: #bf3e6f;
+    background-image: url([[pix:format_ocmooc|icons/link]]);
+}
+
+.docs-grey {
+    background-color: #b2b2b2;
+    background-image: url([[pix:format_ocmooc|icons/document]]);
+}
+
+.recommend-grey {
+    background-color: #a2a4af;
+    background-image: url([[pix:format_ocmooc|icons/attention]]);
+}
+
+.certificate-yellow {
+    background-color: #fdc60b;
+    background-image: url([[pix:format_ocmooc|icons/certificate]]);
+}
+
+.forum-blue {
+    background-color: #26769d;
+    background-image: url([[pix:format_ocmooc|icons/forum]]);
+}
+
+.zitat-blue {
+    background-color: #2e90c0;
+    background-image: url([[pix:format_ocmooc|icons/quote]]);
+}
+
+.scorm-violet {
+    background-color: #80559d;
+    background-image: url([[pix:format_ocmooc|icons/scorm]]);
+}
+
+.summary-dark {
+    background-color: #646879;
+    background-image: url([[pix:format_ocmooc|icons/summary]]);
+}
+
+.target-dark {
+    background-color: #76144a;
+    background-image: url([[pix:format_ocmooc|icons/target]]);
+}
+
+/*------------------- LOL andere datei accoreon ------------------ */
+/* Anpassung HTML5-Accordion */
+.accordion {
+    position: relative;
+    margin-bottom: 3px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.accordion + p {
+    margin-top: 20px;
+}
+
+p + .accordion {
+    margin-top: 20px;
+}
+
+.accordion input {
+    position: absolute;
+    opacity: 0;
+    z-index: -1;
+}
+
+.accordion label {
+    position: relative;
+    display: block !important;
+    margin-bottom: 0;
+    margin-right: 10px;
+    background-color: #ededed;
+    font-weight: 600;
+    line-height: 22px;
+    cursor: pointer;
+    width: 100%;
+    padding: 7px 7px 7px 10px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+
+.accordion_content {
+    max-height: 0;
+    overflow: hidden;
+    background-color: #fefefe;
+    -webkit-transition: max-height .35s;
+    -o-transition: max-height .35s;
+    transition: max-height .35s;
+    border: 1px solid #ccc;
+    border-top: 0;
+    border-bottom: 0;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+
+.accordion_content p {
+    margin: 10px;
+}
+
+.accordion input:checked ~ .accordion_content {
+    max-height: none;
+    height: auto;
+    border-bottom: 1px solid #ccc;
+}
+
+.full_color input:checked ~ .accordion_content {
+    max-height: none;
+    height: auto;
+    border-bottom: none;
+}
+
+.accordion input[type=checkbox] + label::before {
+    content: "\25BA";
+    padding-right: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.accordion input[type=checkbox]:checked + label::before {
+    content: "\25BC";
+    padding-right: 10px;
+    font-family: unset;
+}
+
+.accordion.green label,
+.accordion.red label,
+.accordion.blue label,
+.accordion.light-blue label,
+.accordion.purple label,
+.accordion.orange label,
+.accordion.dark-blue label,
+.accordion.blue-gray label,
+.accordion.pink label,
+.accordion.turquoise label,
+.accordion.red-orange label,
+.accordion.yellow label {
+    border: none;
+    color: white;
+}
+
+.accordion.green label {
+    background-color: rgba(140, 198, 63, 1);
+}
+
+.accordion.orange label {
+    background-color: rgba(247, 148, 30, 1);
+}
+
+.accordion.blue label {
+    background-color: rgba(48, 173, 231, 1);
+}
+
+.accordion.light-blue label {
+    background-color: rgba(131, 206, 241, 1);
+}
+
+.accordion.purple label {
+    background-color: rgba(83, 76, 145, 1);
+}
+
+.accordion.dark-blue label {
+    background-color: rgba(38, 118, 157, 1);
+}
+
+.accordion.yellow label {
+    background-color: rgba(253, 198, 11, 1);
+}
+
+.accordion.turquoise label {
+    background-color: rgba(14, 154, 142, 1);
+}
+
+.accordion.pink label {
+    background-color: rgba(191, 62, 111, 1);
+}
+
+.accordion.red label {
+    background-color: rgba(209, 33, 33, 1);
+}
+
+.accordion.red-orange label {
+    background-color: rgba(234, 98, 31, 1);
+}
+
+.accordion.blue-gray label {
+    background-color: rgba(104, 116, 151, 1);
+}
+
+.accordion.full_color > .accordion_content {
+    border: none;
+}
+
+.accordion.full_color p {
+    color: white;
+}
+
+.full_color.green .accordion_content {
+    background-color: rgba(140, 198, 63, 0.6);
+}
+
+.full_color.orange .accordion_content {
+    background-color: rgba(247, 148, 30, 0.5);
+}
+
+.full_color.blue .accordion_content {
+    background-color: rgba(48, 173, 231, 0.6);
+}
+
+.full_color.purple .accordion_content {
+    background-color: rgba(83, 76, 145, 0.5);
+}
+
+.full_color.dark-blue .accordion_content {
+    background-color: rgba(38, 118, 157, 0.5);
+}
+
+.full_color.yellow .accordion_content {
+    background-color: rgba(253, 198, 11, 0.6);
+}
+
+.full_color.turquoise .accordion_content {
+    background-color: rgba(14, 154, 142, 0.5);
+}
+
+.full_color.pink .accordion_content {
+    background-color: rgba(191, 62, 111, 0.5);
+}
+
+.full_color.red .accordion_content {
+    background-color: rgba(209, 33, 33, 0.5);
+}
+
+.full_color.red-orange .accordion_content {
+    background-color: rgba(234, 98, 31, 0.5);
+}
+
+.full_color.blue-gray .accordion_content {
+    background-color: rgba(104, 116, 151, 0.5);
+}
+
+/* Anpassungen HTML5-Akkordeon */
+.acc_h {
+    margin-top: 10px;
+    width: 100%;
+    height: auto;
+    background-color: #f0f0f0;
+    border: solid 1px #d4d4d4;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 3px 4px 0 rgba(0, 0, 0, 0.07);
+}
+
+.acc_h h2 {
+    margin-top: 8px !important;
+    line-height: 25px !important;
+    font-size: 15px !important;
+    font-weight: bold;
+    padding-left: 37px;
+    padding-right: 10px;
+}
+
+.acc_h:hover {
+    background-color: #fafafa;
+}
+
+.acc_p {
+    width: 100%;
+    position: relative;
+    height: auto;
+    background-color: #fff;
+    display: none;
+}
+
+.acc_p p {
+    margin: 0;
+    padding-top: 10px;
+    padding-right: 12px;
+    padding-left: 12px;
+    padding-bottom: 12px;
+    display: none;
+    border-top: solid 1px #d4d4d4;
+}
+
+.acc_svgContainer {
+    position: relative;
+    float: left;
+    margin-left: 10px;
+    margin-right: 7px;
+    padding-top: 5px;
+    width: 20px;
+}
+
+@media (max-width: 700px) {
     .acc_p p {
-        margin: 0px;
         padding-top: 10px;
-        padding-right: 12px;
-        padding-left: 12px;
-        padding-bottom: 12px;
-        display: none;
-        border-top: solid 1px #d4d4d4;
+        padding-right: 10px;
+        padding-left: 10px;
     }
-
-    .acc_svgContainer {
-        position: relative;
-        float: left;
-        margin-left: 10px;
-        margin-right: 7px;
-        padding-top: 5px;
-        width: 20px;
-    }
-
-    @media (max-width: 700px) {
-        .acc_p p {
-            padding-top: 10px;
-            padding-right: 10px;
-            padding-left: 10px;
-        }
-    }
+}
 
 
-    /* enrol-button */
-    .enrol-button-container {
-        display: block;
-        height: 0;
-    }
+/* enrol-button */
+.enrol-button-container {
+    display: block;
+    height: 0;
+}
 
+.enrol-button-element {
+    position: relative;
+    text-align: right;
+    bottom: 3rem;
+}
+
+@media (max-width: 768px) {
     .enrol-button-element {
-        position: relative;
-        text-align: right;
-        bottom: 3rem;
+        margin-right: 2rem;
+    }
+}
+
+.format-ocmooc a.dropdown-item[data-action="moveSection"] {
+    display: none;
+}
+
+
+/*Disabled Collapse Icons in courseindex on non-edit Page */
+
+/* Collapse-Icons standardmäßig für alle Kapitel und Lektionen anzeigen */
+.format-ocmooc .courseindex-section .courseindex-chevron {
+    display: flex;
+}
+
+/* Collapse-Icons nur für Lektionen im normalen Modus ausblenden */
+.format-ocmooc .courseindex:not(.editing) .courseindex-section[data-for="lection"] .courseindex-chevron {
+    display: none;
+}
+
+/* Im Editiermodus alle Collapse-Icons anzeigen (keine zusätzliche Regel nötig, da Standardanzeige inline-block ist) */
+.format-ocmooc .courseindex.editing .courseindex-section[data-for="lection"] .courseindex-chevron {
+    display: flex;
+    /* Sicherstellen, dass im Editiermodus die Icons für Lektionen angezeigt werden */
+}
+
+/*Disabled cmlist in courseindex on non-edit Page */
+/* CMList im normalen Modus ausblenden */
+.format-ocmooc .courseindex:not(.editing) .courseindex-sectioncontent[data-for="cmlist"] {
+    display: none;
+}
+
+/* Im Editiermodus CMList anzeigen */
+.format-ocmooc .courseindex.editing .courseindex-sectioncontent[data-for="cmlist"] {
+    display: block;
+}
+
+/* Make the Chaptername in Editmode bold */
+.editing .ocmooc .chapter .sectionname {
+    font-weight: 700;
+}
+
+/* Indent the Lectionname*/
+.editing .ocmooc .lection .d-flex {
+    margin-left: 10px;
+}
+
+/* Participants & Map */
+#page-course-format-ocmooc-views-participants #fitem_id_searchtext {
+    margin-top: 1rem;
+    display: block;
+}
+
+#page-course-format-ocmooc-views-participants #fitem_id_submitbutton {
+    display: block;
+}
+
+/* Sammelaktionen im Bearbeitungsmpdus verstecken */
+.format-ocmooc .bulkEnable {
+    display: none;
+}
+
+.format-ocmooc .h5p-lazy {
+    margin: 0.5rem 0;
+}
+
+.format-ocmooc .h5p-lazy-prompt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px dashed var(--bs-border-color, #ced4da);
+    border-radius: 0.5rem;
+    background: var(--bs-light, #f8f9fa);
+}
+
+.format-ocmooc .h5p-lazy-label {
+    color: #6c757d;
+}
+
+/* Lektionsnavigation: einheitliche Höhe, Fortschrittsbalken immer unten */
+.ocmooc-navigation li a.ocmooc-nav-link {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 5px 6px;
+    line-height: 1.2;
+}
+
+.ocmooc-navigation li a.ocmooc-nav-link .text-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+}
+
+.ocmooc-navigation li a.ocmooc-nav-link .oc-progress-div {
+    flex: 0 0 15px;
+    min-height: 15px;
+    margin: 4px 0 0 0 !important;
+}
+
+#oc-chapters-nav-inner.frame ul li {
+    position: relative;
+}
+
+/*MOBILE ANSICHT*/
+@media (max-width: 767.98px) {
+
+    /* Nichts darf die Seite seitlich verbreitern. "clip" verhindert auch programmatisches Scrollen. */
+    #page-course-view-ocmooc #region-main,
+    #page-course-view-ocmooc .course-content {
+        overflow-x: clip;
+        max-width: 100%;
     }
 
-    @media (max-width: 768px) {
-        .enrol-button-element {
-            margin-right: 2rem;
-        }
+    /* Kapitel-Slider */
+    #oc-chapters-navigation.wrap {
+        width: 90%;
+        max-width: 90%;
+        overflow: hidden;
+        contain: paint;
+        /* schneidet auch absolut positionierte Kinder ab (Marker-Icon) */
     }
 
-    .format-ocmooc a.dropdown-item[data-action="moveSection"] {
-        display: none;
+    .oc-chapter-mask {
+        max-width: 284px;
+        justify-content: flex-start !important;
     }
 
-
-    /*Disabled Collapse Icons in courseindex on non-edit Page */
-
-    /* Collapse-Icons standardmäßig für alle Kapitel und Lektionen anzeigen */
-    .format-ocmooc .courseindex-section .courseindex-chevron {
-        display: flex;
-    }
-
-    /* Collapse-Icons nur für Lektionen im normalen Modus ausblenden */
-    .format-ocmooc .courseindex:not(.editing) .courseindex-section[data-for="lection"] .courseindex-chevron {
-        display: none;
-    }
-
-    /* Im Editiermodus alle Collapse-Icons anzeigen (keine zusätzliche Regel nötig, da Standardanzeige inline-block ist) */
-    .format-ocmooc .courseindex.editing .courseindex-section[data-for="lection"] .courseindex-chevron {
-        display: flex;
-        /* Sicherstellen, dass im Editiermodus die Icons für Lektionen angezeigt werden */
-    }
-
-    /*Disabled cmlist in courseindex on non-edit Page */
-    /* CMList im normalen Modus ausblenden */
-    .format-ocmooc .courseindex:not(.editing) .courseindex-sectioncontent[data-for="cmlist"] {
-        display: none;
-    }
-
-    /* Im Editiermodus CMList anzeigen */
-    .format-ocmooc .courseindex.editing .courseindex-sectioncontent[data-for="cmlist"] {
-        display: block;
-    }
-
-    /* Make the Chaptername in Editmode bold */
-    .editing .ocmooc .chapter .sectionname {
-        font-weight: 700;
-    }
-
-    /* Indent the Lectionname*/
-    .editing .ocmooc .lection .d-flex {
-        margin-left: 10px;
-    }
-
-    /* Participants & Map */
-    #page-course-format-ocmooc-views-participants #fitem_id_searchtext {
-        margin-top: 1rem;
-        display: block;
-    }
-
-    #page-course-format-ocmooc-views-participants #fitem_id_submitbutton {
-        display: block;
-    }
-
-    /* Sammelaktionen im Bearbeitungsmpdus verstecken */
-    .format-ocmooc .bulkEnable {
-        display: none;
-    }
-
-    .format-ocmooc .h5p-lazy {
-        margin: 0.5rem 0;
-    }
-
-    .format-ocmooc .h5p-lazy-prompt {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 1rem;
-        border: 1px dashed var(--bs-border-color, #ced4da);
-        border-radius: 0.5rem;
-        background: var(--bs-light, #f8f9fa);
-    }
-
-    .format-ocmooc .h5p-lazy-label {
-        color: #6c757d;
-    }
-
-    /* Lektionsnavigation: einheitliche Höhe, Fortschrittsbalken immer unten */
-    .ocmooc-navigation li a.ocmooc-nav-link {
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: space-between;
-        padding: 5px 6px;
-        line-height: 1.2;
-    }
-
-    .ocmooc-navigation li a.ocmooc-nav-link .text-container {
-        flex: 1 1 auto;
-        min-height: 0;
-        width: 100%;
-    }
-
-    .ocmooc-navigation li a.ocmooc-nav-link .oc-progress-div {
-        flex: 0 0 15px;
-        min-height: 15px;
-        margin: 4px 0 0 0 !important;
+    #oc-chapters-nav-inner.frame {
+        width: 284px !important;
+        min-width: 284px !important;
     }
 
     /* Ohne Fortschrittsbalken: Titel vertikal zentrieren */
@@ -1263,127 +1296,78 @@
         position: relative;
     }
 
-    /*MOBILE ANSICHT*/
-    @media (max-width: 767.98px) {
-
-        /* Nichts darf die Seite seitlich verbreitern. "clip" verhindert auch programmatisches Scrollen. */
-        #page-course-view-ocmooc #region-main,
-        #page-course-view-ocmooc .course-content {
-            overflow-x: clip;
-            max-width: 100%;
-        }
-
-        /* Kapitel-Slider */
-        #oc-chapters-navigation.wrap {
-            width: 90%;
-            max-width: 90%;
-            overflow: hidden;
-            contain: paint;
-            /* schneidet auch absolut positionierte Kinder ab (Marker-Icon) */
-        }
-
-        .oc-chapter-mask {
-            max-width: 284px;
-            justify-content: flex-start !important;
-        }
-
-        #oc-chapters-nav-inner.frame {
-            width: 284px !important;
-            min-width: 284px !important;
-        }
-
-        #oc-chapters-nav-inner.frame ul li {
-            position: relative;
-        }
-
-        #oc-chapters-slider {
-            transform: none !important;
-        }
-
-        .chapters-control-prev,
-        .chapters-control-next {
-            background: rgba(255, 255, 255, 0.75);
-            opacity: 1;
-            width: 32px;
-            height: 48px;
-            top: calc(50% - 24px);
-            bottom: auto;
-            border-radius: 4px;
-        }
-
-        /* Lektionsleiste: schrumpft immer in den Container, egal wie viele Items sichtbar sind */
-        #oc-section-navigation {
-            max-width: 100%;
-            overflow: hidden;
-        }
-
-        #oc-section-navigation .navigation {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-        }
-
-        .ocmooc-navigation {
-            width: 100%;
-            justify-content: center;
-        }
-
-        .ocmooc-navigation li {
-            flex: 1 1 0;
-            min-width: 0;
-            max-width: 140px;
-            width: auto;
-        }
-
-        .ocmooc-navigation li:first-child,
-        .ocmooc-navigation li:last-child {
-            flex: 0 0 28px;
-            max-width: 28px;
-        }
-
-        .ocmooc-navigation li a.ocmooc-nav-link {
-            padding: 5px 2px;
-            font-size: 12px;
-            overflow: hidden;
-        }
-
-        /* Inhalt */
-        .course-content ul.ocmooc,
-        .ocmooc .activity-item,
-        .ocmooc .course-section {
-            max-width: 100%;
-            min-width: 0;
-        }
-
-        .ocmooc iframe,
-        .ocmooc img,
-        .ocmooc video,
-        .ocmooc .h5p-iframe-wrapper {
-            max-width: 100%;
-        }
-
-        .ocmooc .activity-item {
-            overflow-x: auto;
-        }
-
-        .format-ocmooc .drawer-toggles .drawer-right-toggle,
-        .format-ocmooc .drawer-toggles .drawer-left-toggle {
-            top: 5rem;
-        }
+    #oc-chapters-slider {
+        transform: none !important;
     }
 
-    .oc-chapter-mask,
-    #oc-chapters-nav-inner.frame {
-        overflow: clip !important;
+    .chapters-control-prev,
+    .chapters-control-next {
+        background: rgba(255, 255, 255, 0.75);
+        opacity: 1;
+        width: 32px;
+        height: 48px;
+        top: calc(50% - 24px);
+        bottom: auto;
+        border-radius: 4px;
     }
 
-    /* Moving activities via dialog is not supported, use drag and drop in the course index. */
-    .format-ocmooc [data-action="moveCm"] {
-        display: none !important;
+    /* Lektionsleiste: schrumpft immer in den Container, egal wie viele Items sichtbar sind */
+    #oc-section-navigation {
+        max-width: 100%;
+        overflow: hidden;
     }
 
-    body:not(.editing) #courseindex [data-sectiontype="lection"] .courseindex-chevron {
-        display: none !important;
+    #oc-section-navigation .navigation {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    .ocmooc-navigation {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ocmooc-navigation li {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 140px;
+        width: auto;
+    }
+
+    .ocmooc-navigation li:first-child,
+    .ocmooc-navigation li:last-child {
+        flex: 0 0 28px;
+        max-width: 28px;
+    }
+
+    .ocmooc-navigation li a.ocmooc-nav-link {
+        padding: 5px 2px;
+        font-size: 12px;
+        overflow: hidden;
+    }
+
+    /* Inhalt */
+    .course-content ul.ocmooc,
+    .ocmooc .activity-item,
+    .ocmooc .course-section {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .ocmooc iframe,
+    .ocmooc img,
+    .ocmooc video,
+    .ocmooc .h5p-iframe-wrapper {
+        max-width: 100%;
+    }
+
+    .ocmooc .activity-item {
+        overflow-x: auto;
+    }
+
+    .format-ocmooc .drawer-toggles .drawer-right-toggle,
+    .format-ocmooc .drawer-toggles .drawer-left-toggle {
+        top: 5rem;
     }
 
     .format-ocmooc #page-header.header-maxwidth {
@@ -1434,14 +1418,29 @@
         outline: 2px solid #0f6cbf;
         outline-offset: -2px;
     }
+}
 
-    .format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item {
+.oc-chapter-mask,
+#oc-chapters-nav-inner.frame {
+    overflow: clip !important;
+}
+
+/* Moving activities via dialog is not supported, use drag and drop in the course index. */
+.format-ocmooc [data-action="moveCm"] {
+    display: none !important;
+}
+
+body:not(.editing) #courseindex [data-sectiontype="lection"] .courseindex-chevron {
+    display: none !important;
+}
+
+.format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item {
     background-color: var(--bs-primary);
     color: #fff;
     border-radius: 0.5rem;
-    }
+}
 
-    .format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item,
-    .format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item * {
-        color: #fff !important;
-    }
+.format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item,
+.format-ocmooc #courseindex .courseindex-section.chapter-active > .courseindex-item * {
+    color: #fff !important;
+}

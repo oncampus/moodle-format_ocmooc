@@ -25,6 +25,7 @@
  * @copyright 2025 oncampus GmbH
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace format_ocmooc\views;
 
 use core\context\course as context_course;

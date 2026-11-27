@@ -161,14 +161,6 @@
 <div id="{{uniqid}}-course-format">
     <h2 class="accesshide">{{{title}}}</h2>
     {{{completionhelp}}}
-    {{#editoradvice}}
-        <div class="alert alert-{{class}} alert-block fade show"><i class="icon fa fa-{{icon}}"></i>{{{text}}}
-            <button type="button" class="close" data-dismiss="alert">
-                <span aria-hidden="true">&times;</span>
-                <span class="sr-only">{{#str}}dismissnotification, core{{/str}}</span>
-            </button>
-        </div>
-    {{/editoradvice}}
     <ul class="{{format}}" data-for="course_sectionlist">
         {{#editing}}
             {{#initialsection}}

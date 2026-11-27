@@ -66,7 +66,7 @@
         "iscurrent": true,
         "currentlink": "<span class=\"accesshide\">This topic</span>",
         "availability": {
-            "info": "<span class=\"badge badge-info\">Hidden from students</span>",
+            "info": "<span class=\"badge text-bg-info\">Hidden from students</span>",
             "hasavailability": true
         },
         "summary": {
@@ -83,9 +83,13 @@
         "insertafter": true,
         "numsections": 42,
         "sitehome": false,
+        "testingonly-make-mustache-lint-happy": true,
         "highlightedlabel" : "Highlighted"
     }
 }}
+{{#testingonly-make-mustache-lint-happy}}
+<ul>
+{{/testingonly-make-mustache-lint-happy}}
 <li id="section-{{num}}"
     class="section {{#ischapter}}chapter{{/ischapter}}{{^ischapter}}lection{{/ischapter}} course-section main {{#onlysummary}} section-summary {{/onlysummary}} clearfix
             {{#ishidden}} hidden {{/ishidden}} {{#iscurrent}} current {{/iscurrent}}
@@ -97,18 +101,15 @@
     data-number="{{num}}"
     data-parent="{{parent}}"
 >
-    <div class="course-section-header d-flex"
-        data-for="section_title"
-        data-id="{{id}}"
-        data-number="{{num}}"
-    >
         {{$ format_ocmooc/local/content/section/content }}
             {{> format_ocmooc/local/content/section/content }}
         {{/ format_ocmooc/local/content/section/content }}
-    </div>
     {{#ischapter}}
         {{$ format_ocmooc/local/content/addsection}}
             {{> format_ocmooc/local/content/addsection}}
         {{/ format_ocmooc/local/content/addsection}}
     {{/ischapter}}
 </li>
+{{#testingonly-make-mustache-lint-happy}}
+</ul>
+{{/testingonly-make-mustache-lint-happy}}
